@@ -25,7 +25,7 @@
     <section class="projects" id="work" aria-label="Selected work"></section>
     <section class="principles" aria-label="Design principles">
       <button class="principles-toggle" aria-expanded="false" aria-controls="principle-list">Seven design principles:<img src="assets/6287f3f11e9bd08f.svg" alt="" width="24" height="24"></button>
-      <p id="principle-list"><span class="principles-label">Seven design principles: </span>01.Design to delight and inspire 02.Be thoughtful first, clever later 03.Design with constraints 04.Design systems that inspire trust 05.Design to empower people 06.Have a reason for what you do 07.Good design is reductive</p>
+      <p id="principle-list"><span class="principles-label">Seven design principles: </span><span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="0">01.Design to delight and inspire</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="1">02.Be thoughtful first, clever later</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="2">03.Design with constraints</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="3">04.Design systems that inspire trust</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="4">05.Design to empower people</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="5">06.Have a reason for what you do</span> <span class="principle-item" role="button" tabindex="0" aria-expanded="false" data-principle="6">07.Good design is reductive</span></p>
     </section>
   </main>
   <footer>
@@ -33,8 +33,10 @@
     <nav aria-label="Contact links">
       <a href="https://www.linkedin.com/in/wendy-ouyang-41830b62/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:wendy.ouyang.jy@gmail.com">EMAIL</a>
+      <button type="button" class="sound-toggle" aria-pressed="true">Sound on</button>
     </nav>
   </footer>
+  <div id="principle-popup" class="principle-popup" role="tooltip" aria-hidden="true"></div>
   <dialog id="about-dialog" aria-labelledby="about-title">
     <button class="dialog-close" aria-label="Close about dialog">×</button>
     <p class="eyebrow">Who I am</p>

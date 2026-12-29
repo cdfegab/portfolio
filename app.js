@@ -100,3 +100,242 @@ const dialog=document.querySelector('#about-dialog');
 document.querySelector('[data-about]').addEventListener('click',()=>dialog.showModal());
 document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+
+// Reveal the visual copy while the complete heading reserves its final space.
+const heading=document.querySelector('.hero h1');
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(heading&&!motionPreference.matches){
+  const text=heading.textContent;
+  const full=document.createElement('span');
+  full.className='hero-full';
+  full.textContent=text;
+  const typed=document.createElement('span');
+  typed.className='hero-typed';
+  typed.setAttribute('aria-hidden','true');
+  heading.replaceChildren(full,typed);
+  heading.classList.add('is-typing');
+  let timer;
+  let index=0;
+  const finish=()=>{
+    clearTimeout(timer);
+    heading.classList.remove('is-typing');
+    typed.remove();
+  };
+  const reveal=()=>{
+    typed.textContent=text.slice(0,++index);
+    if(index<text.length) timer=setTimeout(reveal,50);
+    else finish();
+  };
+  const onMotionChange=()=>{if(motionPreference.matches) finish();};
+  if(motionPreference.addEventListener) motionPreference.addEventListener('change',onMotionChange,{once:true});
+  reveal();
+}
+
+// A short, locally synthesized tap. The audio context is created only after
+// a trusted gesture, as required by browser autoplay policies.
+const soundButton=document.querySelector('.sound-toggle');
+const soundKey='portfolio-hover-sound';
+let soundEnabled=true;
+try { soundEnabled=localStorage.getItem(soundKey)!=='off'; } catch {}
+let audioContext;
+let playing;
+let lastSound=-Infinity;
+function updateSoundButton(){
+  soundButton.textContent=soundEnabled?'Sound on':'Sound off';
+  soundButton.setAttribute('aria-pressed',String(soundEnabled));
+}
+function armAudio(event){
+  if(!event.isTrusted||!soundEnabled) return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass) return;
+  try {
+    audioContext=audioContext||new AudioContextClass();
+    if(audioContext.state==='suspended') audioContext.resume().catch(()=>{});
+  } catch {}
+}
+document.addEventListener('pointerdown',armAudio,{capture:true,passive:true});
+document.addEventListener('keydown',armAudio,{capture:true});
+soundButton.addEventListener('click',event=>{
+  soundEnabled=!soundEnabled;
+  try { localStorage.setItem(soundKey,soundEnabled?'on':'off'); } catch {}
+  updateSoundButton();
+  if(soundEnabled) armAudio(event);
+  else if(playing) { try { playing.stop(); } catch {} playing=null; }
+});
+updateSoundButton();
+function playHoverSound(){
+  if(!soundEnabled||!audioContext||audioContext.state!=='running') return;
+  const now=performance.now();
+  if(now-lastSound<110) return;
+  lastSound=now;
+  if(playing) { try { playing.stop(); } catch {} }
+  const time=audioContext.currentTime;
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  oscillator.type='sine';
+  oscillator.frequency.setValueAtTime(710,time);
+  oscillator.frequency.exponentialRampToValueAtTime(465,time+.065);
+  gain.gain.setValueAtTime(.0001,time);
+  gain.gain.exponentialRampToValueAtTime(.025,time+.006);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+.075);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  playing=oscillator;
+  oscillator.onended=()=>{
+    oscillator.disconnect();
+    gain.disconnect();
+    if(playing===oscillator) playing=null;
+  };
+  oscillator.start(time);
+  oscillator.stop(time+.08);
+}
+const hoverPointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+document.querySelectorAll('.project-link').forEach(link=>{
+  link.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='mouse'&&hoverPointer.matches) playHoverSound();
+  },{passive:true});
+});
+
+// Principle descriptions are original editorial copy for this portfolio.
+const principleDescriptions=[
+  'Give useful interactions a sense of delight. Small moments of care can make everyday work more engaging.',
+  'Start by making the task clear and accessible. Add personality where it helps people understand or enjoy the experience.',
+  'Treat technical, time and business limits as inputs to the design. Clear boundaries help focus effort on what matters most.',
+  'Use consistent patterns and clear feedback so people can anticipate what happens next and act with confidence.',
+  'Give people the information and controls they need to make decisions independently, especially in complex workflows.',
+  'Connect each design choice to a user need or product goal. Be ready to explain the trade-offs behind it.',
+  'Remove steps and visual detail that do not support the task. Keep the information people need easy to find.'
+];
+const principles=document.querySelector('.principles');
+const popup=document.querySelector('#principle-popup');
+let active=null;
+let mode=null;
+let keyboardNavigation=false;
+let frame=0;
+let pendingPoint=null;
+let popupSize={width:0,height:0};
+function positionPopup(x,y){
+  const {width,height}=popupSize;
+  const left=Math.max(16,Math.min(x-width/2,window.innerWidth-width-16));
+  let top=y+32;
+  if(top+height>window.innerHeight-16) top=y-height-16;
+  top=Math.max(16,Math.min(top,window.innerHeight-height-16));
+  popup.style.setProperty('--popup-x',left+'px');
+  popup.style.setProperty('--popup-y',top+'px');
+}
+function hidePopup(){
+  if(active){
+    active.classList.remove('is-active');
+    active.removeAttribute('aria-describedby');
+    active.setAttribute('aria-expanded','false');
+  }
+  active=null;
+  mode=null;
+  pendingPoint=null;
+  if(frame) cancelAnimationFrame(frame);
+  frame=0;
+  popup.classList.remove('is-visible');
+  popup.setAttribute('aria-hidden','true');
+}
+function showPopup(item,source,x,y){
+  const first=!active;
+  if(active&&active!==item){
+    active.classList.remove('is-active');
+    active.removeAttribute('aria-describedby');
+    active.setAttribute('aria-expanded','false');
+  }
+  active=item;
+  mode=source;
+  item.classList.add('is-active');
+  item.setAttribute('aria-describedby','principle-popup');
+  item.setAttribute('aria-expanded','true');
+  popup.textContent=principleDescriptions[Number(item.dataset.principle)];
+  popupSize={width:popup.offsetWidth,height:popup.offsetHeight};
+  if(first) popup.classList.add('is-positioning');
+  positionPopup(x,y);
+  if(first){
+    // Set the initial position before the entrance transition.
+    void popup.offsetWidth;
+    popup.classList.remove('is-positioning');
+  }
+  popup.setAttribute('aria-hidden','false');
+  popup.classList.add('is-visible');
+}
+function anchorPopup(item,source){
+  const rect=item.getBoundingClientRect();
+  if(active===item&&mode===source){
+    positionPopup(rect.left+rect.width/2,rect.bottom);
+    return;
+  }
+  showPopup(item,source,rect.left+rect.width/2,rect.bottom);
+}
+const itemFrom=target=>target instanceof Element?target.closest('.principle-item'):null;
+principles.querySelectorAll('.principle-item').forEach(item=>{
+  item.setAttribute('aria-expanded','false');
+});
+principles.addEventListener('pointerover',event=>{
+  const item=itemFrom(event.target);
+  if(!item||item===itemFrom(event.relatedTarget)||event.pointerType!=='mouse'||!hoverPointer.matches) return;
+  showPopup(item,'pointer',event.clientX,event.clientY);
+});
+principles.addEventListener('pointerout',event=>{
+  const item=itemFrom(event.target);
+  if(mode==='pointer'&&item===active&&item!==itemFrom(event.relatedTarget)) hidePopup();
+});
+principles.addEventListener('pointermove',event=>{
+  if(mode!=='pointer'||event.pointerType!=='mouse'||itemFrom(event.target)!==active) return;
+  pendingPoint=[event.clientX,event.clientY];
+  if(!frame) frame=requestAnimationFrame(()=>{
+    frame=0;
+    if(mode==='pointer'&&pendingPoint) positionPopup(...pendingPoint);
+  });
+},{passive:true});
+principles.addEventListener('focusin',event=>{
+  const item=itemFrom(event.target);
+  if(item&&keyboardNavigation) anchorPopup(item,'focus');
+  else if(item) requestAnimationFrame(()=>{
+    if(document.activeElement===item&&item.matches(':focus-visible')) anchorPopup(item,'focus');
+  });
+});
+principles.addEventListener('focusout',event=>{
+  if(mode==='focus'&&itemFrom(event.target)===active) hidePopup();
+});
+principles.addEventListener('click',event=>{
+  const item=itemFrom(event.target);
+  if(!item) return;
+  if(event.detail===0){
+    if(active===item) hidePopup();
+    else anchorPopup(item,'focus');
+    return;
+  }
+  const tap=event.pointerType==='touch'||event.pointerType==='pen'||
+    !hoverPointer.matches||window.matchMedia('(max-width: 767px)').matches;
+  if(tap){
+    if(active===item&&mode==='tap') hidePopup();
+    else anchorPopup(item,'tap');
+  } else showPopup(item,'pointer',event.clientX,event.clientY);
+});
+document.addEventListener('pointerdown',event=>{
+  keyboardNavigation=false;
+  if(mode==='tap'&&!itemFrom(event.target)) hidePopup();
+},{passive:true});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Tab'||event.key==='Enter'||event.key===' ') keyboardNavigation=true;
+},true);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&active) { hidePopup(); event.preventDefault(); }
+});
+toggle.addEventListener('click',hidePopup);
+window.addEventListener('scroll',()=>{
+  if((mode==='focus'||mode==='tap')&&active) anchorPopup(active,mode);
+  else hidePopup();
+},{passive:true});
+window.addEventListener('resize',hidePopup,{passive:true});
+
+principles.addEventListener('keydown',event=>{
+  const item=itemFrom(event.target);
+  if(item&&(event.key==='Enter'||event.key===' ')){
+    event.preventDefault();
+    if(!event.repeat) item.click();
+  }
+});
