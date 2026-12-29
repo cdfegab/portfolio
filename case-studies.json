@@ -1,0 +1,510 @@
+[
+  {
+    "title": "Problem Loan Management Application",
+    "slug": "Problem-Loan-Management-Application",
+    "text": "Company: Scotiabank\n\r\nRole: Senior Product Designer (UX/UI)\n\r\nPlatform: Enterprise B2B Web Application\n\r\nIndustry: Financial Services / Banking Technology\n\r\nProject Status: Launched / Live\n\n🧭 Project Overview\n\r\nProblem Loan Management (PLM) is Scotiabank’s enterprise banking application for managing problem loans, credit risk, financial provisions, and approval workflows.\n\nAs a Senior Product Designer, I designed intuitive, scalable experiences across key features, including financial assumptions, recovery distributions, collateral management, workflow approvals, and reporting.\n\nCollaborating with Business Analysts, developers, and stakeholders, I transformed complex financial requirements and Excel-based processes into streamlined, data-driven interfaces that improved usability and workflow efficiency.\n\n[IMAGE 1]\n\nBusiness Context\n\r\nPLM supports complex credit-risk operations, including loan recovery assessments, financial provisions, and multi-level approval workflows.\n\nThe application manages interconnected financial data across four levels:\n\nConnection → Entity → Facility → Availment\n\n[IMAGE 2]\n\nDesigned for banking professionals who regularly work with Excel and data-heavy workflows, PLM balances data accuracy, usability, and efficiency while supporting different user roles and permissions.\n\n🎯 The UX Challenge\n\r\nPLM involves complex financial data, multi-level workflows, and multiple approval stages, making the user experience challenging to navigate and manage.\n\nKey Design Challenges:\n\nComplex Data: Simplifying data-heavy interfaces without sacrificing critical financial information.\n\nWorkflow Efficiency: Reducing repetitive tasks across connections, entities, facilities, and availments.\n\nUsability: Balancing Excel-like familiarity with intuitive, modern interactions.\n\nConsistency: Creating reusable UI patterns across different features, user roles, and approval workflows.\n\n[IMAGE 3]\n\nUser Journey Map\n\r\nI mapped the end-to-end PLM experience to understand how banking users navigate loan information, manage financial assumptions, distribute recoveries, and move records through multiple approval stages.\n\nThe journey helped identify key UX challenges, including complex data hierarchies, repetitive data entry, lengthy financial tables, and workflow visibility.\n\nThese insights informed a more structured approach to navigation, consistent table layouts, clear workflow statuses, and reusable interface components.\n\n[IMAGE 4]\n\nUser Flow\n\r\nI translated PLM's multi-level business processes into structured user flows to clarify how users move between loan records, financial calculations, approval stages, and reporting.\n\nThe flows helped establish where users enter or review information, which fields are editable, and how actions and approval outcomes affect subsequent workflow states.\n\nThis provided a foundation for creating consistent and predictable interactions across the application.\n\n[IMAGE 5]\n\nDesign Process & Key Decisions\n\r\nWorking closely with Business Analysts, developers, and stakeholders, I translated complex banking requirements and Excel-based workflows into intuitive, scalable interfaces.\n\nKey Design Decisions\n\nData-Driven Design: Preserved familiar table-based layouts while improving readability and navigation.\n\nWorkflow Simplification: Designed connection-level distribution to reduce repetitive data entry across individual availments.\n\nClear System Feedback: Introduced consistent workflow badges, field validation, and approval states.\n\nScalable Components: Applied reusable design patterns across multiple features and user roles.\n\n[IMAGE 6]\n\nFinal UI Designs & Prototypes\n\r\nDesigned cohesive, data-intensive interfaces across PLM's core workflows, balancing financial accuracy, usability, and operational efficiency.\n\nFeatured Solutions\n\nConnection Level Distribution: Centralized financial inputs and allocation across multiple availments.\n\nSecurity & Structure: Organized collateral and risk attributes with conditional editing and validation.\n\nFX Adjustment: Designed portfolio-level adjustment tables with calculated balances, approval workflows, and rejection feedback.\n\nWorkflow Management: Established consistent status indicators and approval interactions across different user roles.\n\n[IMAGE 7]\n\nOutcomes\n\nSuccessfully launched as part of Scotiabank's internal banking platform.\n\nDelivered consistent UI patterns across complex, interconnected financial workflows.\n\nCreated centralized experiences for managing financial information and approval processes.\n\nKey Learnings\n\nFamiliarity matters: Enterprise users benefit from interfaces aligned with their existing workflows.\n\nSimplicity doesn't mean less data—it means making complex information easier to understand and act on.\n\nEarly collaboration with BAs, developers, and stakeholders is essential when designing around complex business rules.",
+    "images": [
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/01-1.2_1440.jpg",
+        "width": 1440,
+        "height": 1024
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/02-Screenshot-2026-10-16-at-12.03.16AM_1472.png",
+        "width": 1472,
+        "height": 726
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/03-1.7_1440.jpg",
+        "width": 1440,
+        "height": 1024
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/04-PLM-User-Journey-Map-Infographic_1672.png",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/05-High-Level-Problem-Loan-Management-Flow_1672.png",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/06-Excel-to-Modern-Web-App-Redesign_1672.png",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "assets/case-studies/Problem-Loan-Management-Application/07-PLM_original_designs_4_screen_gallery_2640.jpg",
+        "width": 2640,
+        "height": 2130
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "EDB Product Transfer + User Research",
+    "slug": "EDB-Product-Transfer-User-Research",
+    "text": "🧭 Project Overview\n\r\nAs digital banking continues to mature, customers increasingly expect to manage their financial products independently — without relying on branch visits or support calls.\n\r\nThe EDB Product Transfer initiative explored how we might bring account plan changes into a fully self-serve digital experience.\n\r\nThe challenge wasn’t just enabling functionality — it was designing a journey that helps people feel confident making a high-trust financial decision on their own.\n\nMy Role\n\r\nSenior Product Designer leading the experience end-to-end.\n\r\nI worked across:\n\r\n• Experience strategy\n\r\n• Interaction design\n\r\n• Research synthesis → design direction\n\r\n• Prototyping across mobile and desktop\n\r\n• Stakeholder alignment\n\n🎯 Opportunity\n\r\nUpgrading or changing a banking plan is a meaningful decision.\n\r\nIt involves cost, value, and long-term impact.\n\nMost digital flows today either:\n\n• Overwhelm users with information\n\r\n• Or oversimplify complex decisions\n\nWe saw an opportunity to design something better —\n\r\na digital experience that balances clarity, confidence, and simplicity.\n\nDesign Goal\n\r\nCreate a digital journey that allows customers to:\n\r\n• Understand available plan options quickly\n\r\n• Compare plans with clarity\n\r\n• Make informed decisions independently\n\r\n• Complete the change seamlessly within the app\n\n🧠 Experience Direction\n\r\nRather than treating upgrades as a transactional flow,\n\r\nI approached this as a decision-support experience.\n\nThis meant designing around three key ideas:\n\n1. Clarity builds confidence\n\r\nFinancial decisions feel easier when differences are obvious.\n\n2. Comparison drives understanding\n\r\nSide-by-side evaluation helps users reason about value.\n\n3. Guidance reduces friction\n\r\nA structured flow removes ambiguity without feeling restrictive.\n\nEntry Experience\n\n[IMAGE 1]\n\n[IMAGE 2]\n\n[IMAGE 3]\n\nThe experience supports both:\n\r\n• Contextual prompts\n\r\n• Self-initiated discovery\n\r\nThis flexibility ensures the flow feels accessible without forcing a single entry path.\n\nDesigning the Core Interaction\n\n[IMAGE 4]\n\n[IMAGE 5]\n\nThe core of the experience became a comparison-first layout.\n\nInstead of presenting plans sequentially,\n\r\nI designed a side-by-side structure that allows users to:\n\r\n• Scan differences instantly\n\r\n• Anchor decisions around value\n\r\n• Stay oriented throughout the journey\n\r\nThis approach helped transform complexity into clarity.\n\nStructuring Information\n\n[IMAGE 6]\n\n[IMAGE 7]\n\nFinancial decisions require depth — but not all at once.\n\nI structured the experience using progressive disclosure:\n\nAt-a-glance\n\r\n• Plan summaries\n\r\n• Key benefits\n\nDeeper context\n\r\n• Supporting features\n\r\n• Plan details\n\nReassurance layer\n\r\n• Terms\n\r\n• Effective dates\n\r\n• Confirmation cues\n\nThis allowed users to engage at their own pace without feeling overwhelmed.\n\nDesigning for Confidence\n\n[IMAGE 8]\n\n[IMAGE 9]\n\nA key focus was ensuring users feel reassured as they move forward.\n\nTo support this, I designed:\n\r\n• Clear step progression\n\r\n• Transparent confirmation states\n\r\n• Strong completion feedback\n\r\nSmall details — like explicit effective dates and structured confirmations — played a big role in building trust.\n\nUXR\n\n[IMAGE 10]\n\n[IMAGE 11]\n\n[IMAGE 12]\n\n[IMAGE 13]\n\n📊 Outcomes\n\r\nThe final experience demonstrated how complex financial decisions can translate successfully into digital journeys.\n\nHighlights\n\r\n✔ Clear plan understanding\n\r\nUsers were able to quickly differentiate plans and make informed decisions.\n\n✔ Strong digital usability\n\r\nThe flow translated smoothly across mobile and desktop contexts.\n\n✔ High confidence completion\n\r\nUsers progressed through the experience comfortably, supported by clear structure and messaging.\n\n✔ Mobile-first validation\n\r\nMost interactions aligned naturally with mobile usage patterns, reinforcing platform direction.\n\nDesign Impact\n\r\nBeyond the immediate flow, the work contributed reusable patterns for future servicing experiences:\n\r\n• Plan comparison frameworks\n\r\n• Financial decision flows\n\r\n• Confirmation models\n\r\n• Progressive disclosure patterns\n\r\nThese components can scale across other product areas where clarity and confidence are essential.\n\nReflection\n\r\nThis project reinforced a principle I’ve seen repeatedly in financial design:\n\r\nThe best digital banking experiences don’t just enable actions — they enable decisions.\n\nBy focusing on clarity, structure, and reassurance, we created an experience that helps users feel informed and in control.\n\nIt also deepened my experience designing for:\n\r\n• High-trust financial interactions\n\r\n• Cross-platform experiences\n\r\n• Research-informed product decisions\n\r\n• Scalable servicing design\n\nPrototype\n\n[EMBED]",
+    "images": [
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/01-Entry-point-MVP1---Chequing-account-details---Customer-initiated-upgrade_2903.png",
+        "width": 2903,
+        "height": 2216
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/02-Entry-point-MVP1---Manage-account---Chequing-account---Customer-initiated-upgrade_3346.png",
+        "width": 3346,
+        "height": 2345
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/03-Entry-point-MVP2---Bank-services-landing-page---Customer-initiated-upgrade_4190.png",
+        "width": 4190,
+        "height": 2897
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/04-Upgrade-plan---Step-1_3328.png",
+        "width": 3328,
+        "height": 2061
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/05-Customer-initiatided-Upgrade---Step-1_3365.png",
+        "width": 3365,
+        "height": 3073
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/06-Upgrade-plan---Step-1---Comparison_2907.png",
+        "width": 2907,
+        "height": 3967
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/07-Upgrade-plan---Step-1---Explore-other-plans_2881.png",
+        "width": 2881,
+        "height": 2016
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/08-Upgrade-plan-review---Step-2_2949.png",
+        "width": 2949,
+        "height": 1603
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/09-Upgrade-plan-confirmation---Step-3_2864.png",
+        "width": 2864,
+        "height": 1332
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/10-Case-Study-EDB_1440.png",
+        "width": 1440,
+        "height": 990
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/11-Case-Study-EDB2_1440.png",
+        "width": 1440,
+        "height": 1118
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/12-Case-Study-EDB3_1440.png",
+        "width": 1440,
+        "height": 1099
+      },
+      {
+        "src": "assets/case-studies/EDB-Product-Transfer-User-Research/13-Case-Study-EDB4_1440.png",
+        "width": 1440,
+        "height": 913
+      }
+    ],
+    "embeds": [
+      "https://embed.figma.com/proto/rCT5uGTsjMXek51HRT4cZr/EDB-product-transfer?node-id=1-57056&p=f&scaling=min-zoom&content-scaling=fixed&page-id=1%3A55006&embed-host=share"
+    ]
+  },
+  {
+    "title": "CIBC Virtual assistant - digital callback",
+    "slug": "CIBC-Virtual-assistant-digital-callback",
+    "text": "🧭 Project Overview\n\r\nCIBC is introducing a Virtual Assistant (VA) capability that allows users to request a callback from a contact center agent. Our goal was to design a scheduling tool that acts as a bridge between the VA interface and backend contact center systems—providing users with a faster, more flexible way to resolve inquiries without waiting on hold.\n\n🔍 Problem Statement\n\r\nClients were spending long periods on hold while waiting for an agent to address specific service inquiries. This was impacting both customer satisfaction and operational efficiency. The Digital Callback feature aims to reduce wait times by letting clients request a callback for a preferred time—either later in the day or within the next three days.\n\n🎯 Goals & Success Metrics\n\r\n• Improve call deflection and reduce strain on live agents\n\r\n• Enhance customer satisfaction by offering flexibility and convenience\n\r\n• Decrease wait time and streamline issue resolution\n\nSuccess Metrics\n\r\n• 📉 Bounce Rate: Decrease by 10%\n\r\n• ✅ Task Completion Rate: Increase by 5%\n\r\n• ⏱ Time on Page: Less than 15 seconds\n\n🧠 Assumptions\n\r\n• Users prefer to speak to an agent at a time of their choosing.\n\r\n• Callback requests should be quick and clear, with minimal effort required.\n\n🔄 Design Process\n\r\n🔷 1. Information Architecture & User Flow\n\n[IMAGE 1]\n\nI mapped the end-to-end flow for both new and existing callback scenarios. Each path was defined clearly with system logic, VA trigger points, and edge cases such as:\n\n• Duplicated intent\n\r\n• Callback rescheduling\n\r\n• View or cancel existing callbacks\n\r\n🔁 Iterated on error handling flows, such as when no card is selected or the maximum topic limit is reached.\n\n🧩 2. Wireframes\n\r\nThe wireframes focused on:\n\n• Card selection clarity\n\r\n• Calendar interaction for scheduling\n\r\n• Visual status of confirmed or failed callback states\n\r\n• Managing callback intents and confirming submission\n\r\nThese wireframes ensured we aligned across stakeholders before applying visual language.\n\n[IMAGE 2]\n\n[IMAGE 3]\n\n[IMAGE 4]\n\n[IMAGE 5]\n\n[IMAGE 6]\n\n🎨 3. Visual Design\n\r\nCIBC’s digital brand guidelines were strictly followed using the True North Design System.\n\nFinal screens included states for:\n\n• New callback setup\n\r\n• Reschedule flow\n\r\n• Confirmation and error screens\n\r\n• Viewing and deleting scheduled callbacks\n\n[IMAGE 7]\n\n[IMAGE 8]\n\n[IMAGE 9]\n\n[IMAGE 10]\n\n[IMAGE 11]\n\n[IMAGE 12]\n\n[IMAGE 13]\n\n[IMAGE 14]\n\n📈 Outcome & Next Steps\n\r\nOnce launched, this feature is expected to:\n\r\n• Reduce contact center congestion\n\r\n• Increase client satisfaction by offering flexibility\n\r\n• Provide fallback communication during peak agent times\n\r\n• Next, the team will monitor behavioral data post-launch to refine future callback flows and integrate smart prioritization logic.\n\nPrototype\n\n[EMBED]",
+    "images": [
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/01-High-level-flow---OLD_3066.jpg",
+        "width": 3066,
+        "height": 1439
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/02-UID_2081.jpg",
+        "width": 2081,
+        "height": 2024
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/03-UID_2_2076.jpg",
+        "width": 2076,
+        "height": 1838
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/04-UID_3_2065.jpg",
+        "width": 2065,
+        "height": 1657
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/05-UID_4_2063.jpg",
+        "width": 2063,
+        "height": 2016
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/06-UID_5_2048.jpg",
+        "width": 2048,
+        "height": 1461
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/07-VD_3782.jpg",
+        "width": 3782,
+        "height": 3056
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/08-VD_7_3787.jpg",
+        "width": 3787,
+        "height": 1838
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/09-VD_8_3791.jpg",
+        "width": 3791,
+        "height": 1657
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/10-VD_9_3793.jpg",
+        "width": 3793,
+        "height": 2016
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/11-VD_10_3808.jpg",
+        "width": 3808,
+        "height": 1627
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/12-VD_11_3817.jpg",
+        "width": 3817,
+        "height": 1625
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/13-VD_12_3822.jpg",
+        "width": 3822,
+        "height": 3280
+      },
+      {
+        "src": "assets/case-studies/CIBC-Virtual-assistant-digital-callback/14-VD_13_3822.jpg",
+        "width": 3822,
+        "height": 3586
+      }
+    ],
+    "embeds": [
+      "https://embed.figma.com/proto/PguzqGsfzwXA6IBPI5RmSm/Digital-Callback?node-id=7196-47859&p=f&scaling=scale-down&content-scaling=fixed&page-id=3002%3A35043&starting-point-node-id=7196%3A47859&show-proto-sidebar=1&embed-host=share"
+    ]
+  },
+  {
+    "title": "CIBC ATM Design Library",
+    "slug": "CIBC-ATM-Design-Library",
+    "text": "[IMAGE 1]\n\nCreating a scalable and accessible design system for in-branch ATM interfaces\n\n📌 Overview\n\r\nAs part of CIBC’s Experience Design team, I was the lead designer for the ATM platform, I was also part of the creation of the ATM design system. This project aimed to bring consistency, usability, and clarity to ATM interfaces by consolidating UI patterns, improving accessibility, and streamlining component delivery across teams.\n\n❓ The Problem\n\r\nCIBC’s ATM designs were maintained across disconnected files, lacked documentation, and suffered from inconsistencies in button styles, colour usage, and interaction patterns. Designers often reinvented elements for each flow, resulting in visual clutter and inefficiency.\n\n🔍 My Process\n\r\n•  Audit: Collected and compared existing ATM screens to identify inconsistencies.\n\r\n•  Research: Referred to Nielsen’s Usability Heuristics to guide component choices and interaction logic.\n\r\n•  Documentation: Created a visual style guide for colors, typography, buttons, bills, and system prompts.\n\r\n•  Standardization: Consolidated atomic components like toggles, dropdowns, and CTA states.\n\r\n•  Collaboration: Worked closely with product and dev teams to ensure pixel-perfect handoff.\n\n🎨 The Solution\n\r\nThe Tetris ATM Design System includes:\n\r\n•  🔘 Buttons & Links: Clear states for Default, Hover, Pressed, Disabled across multiple use cases\n\r\n•  🎨 Colours: A standardized palette based on CIBC Red, Light Grey, and accessible neutrals\n\r\n•  💵 Bill Combinations: Smart patterns for bill selection and breakdown interactions\n\r\n•  🧭 Usability Heuristics Reference: Built with consistency, error prevention, and recognition in mind\n\n[IMAGE 2]\n\n[IMAGE 3]\n\n[IMAGE 4]\n\n[IMAGE 5]\n\n[IMAGE 6]\n\n[IMAGE 7]\n\n[IMAGE 8]\n\n✅ Impact\n\r\n•  Reduced UI inconsistency and design debt across ATM flows\n\r\n•  Improved efficiency for designers and developers working with shared components\n\r\n•  Created a single source of truth to support accessibility and compliance\n\r\n•  Helped new team members onboard faster by referencing clearly labeled DSM assets\n\n🔁 Reflection\n\r\nDesigning for ATM interfaces introduced constraints like limited color contrast, older hardware limitations, and keyboard-driven inputs. These became opportunities to rethink the essentials of design clarity. This project helped me grow as a system thinker—balancing usability and scalability within a very specific platform.\n\nRedesign Examples\n\n[IMAGE 9]\n\n[IMAGE 10]\n\n[IMAGE 11]\n\n[IMAGE 12]\n\nKey screens:\n\n[IMAGE 13]\n\n[IMAGE 14]\n\n[IMAGE 15]\n\n[IMAGE 16]\n\n[IMAGE 17]\n\n[IMAGE 18]\n\n[IMAGE 19]",
+    "images": [
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/01-ChatGPT-Image-Apr-10--2025--03_37_15-PM_1536.png",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/02-Colours_2520.jpg",
+        "width": 2520,
+        "height": 2696
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/03-Buttons---Links_5000.jpg",
+        "width": 5000,
+        "height": 8610
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/04-Buttons---Links2_5000.jpg",
+        "width": 5000,
+        "height": 6574
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/05-Buttons---Links3_5000.jpg",
+        "width": 5000,
+        "height": 4613
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/06-Buttons---Links4_5000.jpg",
+        "width": 5000,
+        "height": 4357
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/07-Misc-1_5000.jpg",
+        "width": 5000,
+        "height": 4860
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/08-Misc3_5000.jpg",
+        "width": 5000,
+        "height": 4732
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/09-1_1224.jpg",
+        "width": 1224,
+        "height": 792
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/10-2_1224.jpg",
+        "width": 1224,
+        "height": 792
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/11-3_1224.jpg",
+        "width": 1224,
+        "height": 792
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/12-4_1225.jpg",
+        "width": 1225,
+        "height": 792
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/13-Main-Menu_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/14-Select-An-Account_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/15-Deposit---Touch-RDC---scan-cheque_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/16-Bill-Combination---CAD-withdrawal-4_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/17-Request-is-processing_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/18-Request-Completed_1024.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "assets/case-studies/CIBC-ATM-Design-Library/19-End-Session_1024.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "CIBC Aventura Rewards Hub",
+    "slug": "CIBC-Aventura-Rewards-Hub",
+    "text": "CIBC Aventura Rewards Hub – UX Design Overview \n\nCIBC | CIBC 2021 - present\n\nThe CIBC Aventura Rewards Hub is a user-friendly interface designed to enhance the rewards experience for Aventura Visa cardholders. The page enables users to:\n\n- Track their points in real-time\n\r\n- Redeem points for travel, gift cards, bill payments, or shopping\n\r\n- Consolidate points from multiple accounts for better reward utilization\n\r\n- Explore exclusive offers and promotions\n\nThe design focuses on clarity, ease of use, and accessibility, ensuring a seamless and intuitive experience across both desktop and mobile platforms.\n\n[IMAGE 1]\n\n[IMAGE 2]\n\nCIBC Aventura Rewards Hub – Visual Design Overview \n\r\nThe visual design of the CIBC Aventura Rewards Hub is crafted to ensure a seamless and engaging user experience across multiple devices. It follows a responsive design approach, adapting the layout and components for large (960-1200px), medium (768-959px), and small (320-767px) screens.\n\n[IMAGE 3]\n\n[IMAGE 4]\n\nKey aspects of the visual design:\n\nConsistent Branding – Uses CIBC’s signature colors, typography, and UI elements for a cohesive look.\n\r\nClear Hierarchy – Prioritizes important information such as point balance, redemption options, and card benefits with structured layouts.\n\r\nResponsive Design – Ensures optimal readability and usability across desktop, tablet, and mobile devices.\n\r\nIntuitive Navigation – Features a well-organized structure, making it easy to switch between the “Redeem My Points” and “My Card Benefits” tabs.\n\nThe design maintains a balance between aesthetics and functionality, enhancing usability while keeping the interface visually appealing.",
+    "images": [
+      {
+        "src": "assets/case-studies/CIBC-Aventura-Rewards-Hub/01-UID_3360.jpg",
+        "width": 3360,
+        "height": 5569
+      },
+      {
+        "src": "assets/case-studies/CIBC-Aventura-Rewards-Hub/02-UID_6_4120.jpg",
+        "width": 4120,
+        "height": 4474
+      },
+      {
+        "src": "assets/case-studies/CIBC-Aventura-Rewards-Hub/03-VD1_3360.jpg",
+        "width": 3360,
+        "height": 5569
+      },
+      {
+        "src": "assets/case-studies/CIBC-Aventura-Rewards-Hub/04-VD_1_5000.jpg",
+        "width": 5000,
+        "height": 5203
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "CIBC Investor's Edge projects",
+    "slug": "CIBC-Investor-s-Edge-projects",
+    "text": "Previous\n\t\t\t/\n\t\t\tNext image\n\t\t\t\t\n\t\t\t\t()\t\t\t\t\t\n\t\t\t\tThumbnails\n\nDescription:  Redesigned CIBC Investor's Edge 's complicated trading platforms such as Trade stocks, Trade Options, Cash transfer, Order Status, GICs as a sole designer. Responsive designs across different devices, and the styling follows the Tetris design library. \n\nProcess: Customer journey map, User flow, high fidelity wireframes, usability testing, UI design, QA\n\nAccessibility:  All designs followed the accessibility legislation, accessibility standards from Web Content Accessibility Guidelines (WCAG) 2.0 Double A into all levels of the design system. This includes typography, colour, spacing, and HTML semantic. For mobile native platforms, an equivalent option for semantics was used to ensure screen reader compliance.\n\nTools: Sketch, inVision, Illustrator.\n\n[EMBED]\n\n[IMAGE 1]\n\n[IMAGE 2]\n\n[IMAGE 3]\n\n[IMAGE 4]\n\n[IMAGE 5]\n\n[IMAGE 6]\n\n[IMAGE 7]\n\n[IMAGE 8]\n\n[IMAGE 9]",
+    "images": [
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/01-Artboard_1802.png",
+        "width": 1802,
+        "height": 1274
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/02-Artboard_3_1802.png",
+        "width": 1802,
+        "height": 1274
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/03-WeChat47aa9f4650e8a6f459d1e8e44cd4a0d9_2214.png",
+        "width": 2214,
+        "height": 1504
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/04-WeChat3ce0e920293c703746a022340268f467_2768.png",
+        "width": 2768,
+        "height": 1616
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/05-Artboard_1_1802.png",
+        "width": 1802,
+        "height": 1274
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/06-1831611337979_.pic_hd_3828.jpg",
+        "width": 3828,
+        "height": 1956
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/07-Artboard_2_1802.png",
+        "width": 1802,
+        "height": 1274
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/08-WeChatb4522f8836e6cda230105d53137ff3da_1000.png",
+        "width": 1000,
+        "height": 652
+      },
+      {
+        "src": "assets/case-studies/CIBC-Investor-s-Edge-projects/09-WeChat5865fc21a7550ca46cd3bd89d6fd52bc_1000.png",
+        "width": 1000,
+        "height": 570
+      }
+    ],
+    "embeds": [
+      "https://player.vimeo.com/video/549067166?badge=0&autopause=0&player_id=0&app_id=58479"
+    ]
+  },
+  {
+    "title": "QuickBooks",
+    "slug": "QuickBooks",
+    "text": "Reimagining and designing some of the web pages for Quickbooks Canada marketing and brand experience.\n\nRole: Visual / interaction designer, research, and strategy\n\nRestructuring and simplifying navigation. Designing a purposeful first impression. Focusing learning around product features.\n\nWith a new page based on product benefits and a navigation structure that emphasized features, learning more about QuickBooks had to be an experience that fit. This single page showed how QuickBooks Accountants worked by its features in an experience. It was now the primary source of learning more about the product. This all allowed for us to make learning into a simple and focused experience.\n\n[IMAGE 1]\n\n[IMAGE 2]\n\nUsing the prototype of this page, I have interviewed 5 accountant going through all the workflows step by step. This new end-to-end experience was then put into a live, full traffic A/B test in comparison with the then current “control” QuickBooks web experience. \n\nSEO assessment, D4D sessions with our partner agency, user testing, content audit/optimization (more informative and relative) and migrate page designs to Bolt.\n\nhttps://quickbooks.intuit.com/ca2/\n\n[IMAGE 3]\n\nThree weeks of testing into a three month timeline, there was enough data showing that the new experience was outperforming control beyond expectations. It was approved to become the new Quickbooks Accountants page.\n\n[IMAGE 4]\n\nother Quickbooks example pages I worked on:\n\nhttps://quickbooks.intuit.com/ca2/support/\n\r\nNew boltified support page\n\n[IMAGE 5]\n\nhttps://quickbooks.intuit.com/ca/self-employed/\n\n[IMAGE 6]\n\nhttps://quickbooks.intuit.com/ca/self-employed/\n\n[IMAGE 7]\n\nhttps://quickbooks.intuit.com/ca/oa/staples-qbo-offer/\n\n[IMAGE 8]\n\n(Retired support page, now replaced by the new boltified design)\n\r\nhttps://quickbooks.intuit.com/ca/support/\n\n[IMAGE 9]",
+    "images": [
+      {
+        "src": "assets/case-studies/QuickBooks/01-WechatIMG117_1080.jpeg",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/02-WechatIMG118_848.jpeg",
+        "width": 848,
+        "height": 1427
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/03-homepage_1440.jpg",
+        "width": 1440,
+        "height": 5011
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/04-Desktop_opt1-2_1440.png",
+        "width": 1440,
+        "height": 7198
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/05-support_qbo_1440.png",
+        "width": 1440,
+        "height": 2730
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/06-screencapture-quickbooks-intuit-ca-self-employed-2019-05-20-23_55_24_2880.png",
+        "width": 2880,
+        "height": 8316
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/07-screencapture-quickbooks-intuit-ca-partners-multiple-partner-2019-05-20-23_57_37_2880.png",
+        "width": 2880,
+        "height": 7662
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/08-screencapture-quickbooks-intuit-ca-oa-staples-qbo-offer-2019-05-21-00_07_24_2880.png",
+        "width": 2880,
+        "height": 8040
+      },
+      {
+        "src": "assets/case-studies/QuickBooks/09-screencapture-quickbooks-intuit-ca-support-2019-05-21-00_01_46_2880.png",
+        "width": 2880,
+        "height": 5094
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "iPad Weather app redesigned",
+    "slug": "iPad-Weather-app-redesigned",
+    "text": "[IMAGE 1]\n\nintroducing a new visual design, longer-range weather forecasts, user-tailored weather updates, and support for 3D Touch on the iPad. It also introduces new background photos that display the current weather conditions of the location you’re viewing and tweaked navigation that makes moving around the app easier. The new design is more organized, easier to navigate. it solved the following issues:\n\r\n1) Hourly, 36 hours, and 14 days can be viewed on the overview.\n\r\n2) Moved report to the top right.\n\r\n3) Some of the less relevant information such as Charts, Nearby Locations is moved to the drawer.\n\r\n4) Added Photo Gallery to the Overview to promote User engagement. \n\nTools used in this project: Sketch\n\nBefore:\n\n[IMAGE 2]\n\nAfter:\n\n[IMAGE 3]\n\n[IMAGE 4]\n\n[IMAGE 5]\n\n[IMAGE 6]\n\nWireframe:\n\n[IMAGE 7]",
+    "images": [
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/01-OS74371_750.jpg",
+        "width": 750,
+        "height": 750
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/02-twn-old_768.png",
+        "width": 768,
+        "height": 1557
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/03-OS74371-5_750.jpg",
+        "width": 750,
+        "height": 750
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/04-OS74371-2_750.jpg",
+        "width": 750,
+        "height": 750
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/05-OS74371-3_750.jpg",
+        "width": 750,
+        "height": 750
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/06-OS74371-4_750.jpg",
+        "width": 750,
+        "height": 750
+      },
+      {
+        "src": "assets/case-studies/iPad-Weather-app-redesigned/07-Untitled-Extract-Pages-1_750.jpg",
+        "width": 750,
+        "height": 1840
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "The Weather Network for Android",
+    "slug": "The-Weather-Network-for-Android",
+    "text": "[IMAGE 1]\n\nI had the opportunity to redesign some of the new features in the Android app including brand new video section, login radius, UV report, allergy report, and brand new custom notifications. \n\nTools used for this project: Sketch, Illustrator, invision\n\n[IMAGE 2]",
+    "images": [
+      {
+        "src": "assets/case-studies/The-Weather-Network-for-Android/01-huawei_1_5000.jpg",
+        "width": 5000,
+        "height": 3397
+      },
+      {
+        "src": "assets/case-studies/The-Weather-Network-for-Android/02-huawei_2_5000.jpg",
+        "width": 5000,
+        "height": 3397
+      }
+    ],
+    "embeds": []
+  },
+  {
+    "title": "Premium takeover",
+    "slug": "Premium-takeover",
+    "text": "[EMBED]\n\nThe purpose of the premium takeover was to introduce the brand new ad for clients for the splash screen which to use the client's skin as the weather background but not over power the brand.\n\nTags: UI Design, UX Design\n\nTools used in this project: Sketch, Flinto.\n\n[EMBED]\n\n I had the opportunity to redesign the new features screeen for video so the users would be more engaged in uploading contents in the video section. \n\nTags: UX design, UI design, Concept\n\nTools used in this project: Sketch. Flinto.",
+    "images": [],
+    "embeds": [
+      "https://www.youtube.com/embed/hWaPfkJKIUs?rel=0&showinfo=0",
+      "https://www.youtube.com/embed/q3a7XX5tr9I?rel=0&showinfo=0"
+    ]
+  }
+]

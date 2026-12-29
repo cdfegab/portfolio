@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+.backups/
+*.tar.gz
+*.zip
+design/
+scripts/
+server.mjs
+package.json
+package-lock.json
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
