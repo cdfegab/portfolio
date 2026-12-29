@@ -24,7 +24,9 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html project.html styles.css app.js project.js case-studies.json _site/
+          cp index.html project.html styles.css app.js project.js about-cursor.js case-studies.json _site/
+          mkdir -p _site/about
+          cp about/index.html _site/about/index.html
           cp -R assets _site/assets
           find _site -name .DS_Store -delete
       - uses: actions/upload-pages-artifact@v3

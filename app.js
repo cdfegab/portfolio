@@ -96,11 +96,6 @@ toggle.addEventListener('click',()=>{
   document.querySelector('.principles').classList.toggle('expanded',expanded);
   toggle.querySelector('img').src=`assets/${expanded?'46d7fef0e7d58a74':'6287f3f11e9bd08f'}.svg`;
 });
-const dialog=document.querySelector('#about-dialog');
-document.querySelector('[data-about]').addEventListener('click',()=>dialog.showModal());
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
-
 // Reveal the visual copy while the complete heading reserves its final space.
 const heading=document.querySelector('.hero h1');
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
