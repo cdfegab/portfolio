@@ -92,6 +92,13 @@ body:not(.case-page)>footer nav{padding-right:0}
   font-weight:300;
   max-width:850px;
 }
+.about-lead h1{position:relative}
+.about-lead h1.is-typing .about-headline-full{color:transparent}
+.about-headline-typed{position:absolute;inset:0;pointer-events:none;color:inherit}
+@media(prefers-reduced-motion:reduce), (forced-colors:active){
+  .about-lead h1.is-typing .about-headline-full{color:inherit}
+  .about-headline-typed{display:none}
+}
 .about-portrait{
   aspect-ratio:4 / 5;
   width:100%;

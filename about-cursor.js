@@ -69,3 +69,35 @@
   window.addEventListener('pageshow', sync);
   sync();
 })();
+
+// Reveal the About headline while reserving its complete layout.
+(() => {
+  const heading = document.querySelector('#about-headline');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!heading || motion.matches || window.matchMedia('(forced-colors: active)').matches) return;
+  const text = heading.textContent;
+  const full = document.createElement('span');
+  full.className = 'about-headline-full';
+  full.textContent = text;
+  const typed = document.createElement('span');
+  typed.className = 'about-headline-typed';
+  typed.setAttribute('aria-hidden', 'true');
+  heading.replaceChildren(full, typed);
+  heading.classList.add('is-typing');
+  let timer;
+  let index = 0;
+  function finish() {
+    clearTimeout(timer);
+    heading.classList.remove('is-typing');
+    typed.remove();
+  }
+  function reveal() {
+    typed.textContent = text.slice(0, ++index);
+    if (index < text.length) timer = setTimeout(reveal, 50);
+    else finish();
+  }
+  function onMotionChange() { if (motion.matches) finish(); }
+  if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
+  window.addEventListener('pagehide', finish, {once:true});
+  reveal();
+})();
