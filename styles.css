@@ -153,3 +153,35 @@ body:not(.case-page)>footer nav{padding-right:0}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .about-page .about-cursor-spotlight.is-visible{visibility:visible}
 }
+
+/* Decorative visitors fly above the reserved headline box. */
+.hero{position:relative}
+.hero-wildlife{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none}
+.hero-wildlife svg{position:absolute;top:0;left:0;display:block;visibility:hidden;overflow:visible;transform-origin:50% 82%;will-change:transform}
+.hero-swallow{width:clamp(34px,3.6vw,52px);height:auto}
+.hero-bee{width:clamp(23px,2vw,30px);height:auto}
+@media(max-width:600px){
+  .hero-swallow{width:26px}
+  .hero-bee{width:19px}
+}
+.hero-wildlife svg.is-visible{visibility:visible}
+.swallow-wing{transform-origin:44px 24px}
+.swallow-body{transform-origin:38px 32px}
+.swallow-head{transform-origin:48px 20px}
+.bee-wings{transform-origin:24px 20px}
+.hero-wildlife .is-flying .swallow-wing{animation:swallow-stroke 190ms ease-in-out infinite alternate}
+.hero-wildlife .is-flying .bee-wings{animation:bee-stroke 85ms ease-in-out infinite alternate}
+.hero-wildlife .is-perched .swallow-body{transform:rotate(22deg)}
+.hero-wildlife .is-perched .swallow-head{animation:swallow-glance 1.5s ease-in-out}
+.hero-wildlife .is-perched .bee-wings{transform:rotate(35deg) scaleY(.65)}
+@keyframes swallow-stroke{from{transform:rotate(-38deg) scaleX(.88)}to{transform:rotate(42deg) scaleX(1)}}
+@keyframes bee-stroke{from{transform:scaleY(.3) rotate(-12deg)}to{transform:scaleY(1) rotate(8deg)}}
+@keyframes swallow-glance{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(-17deg)}}
+/* Resting visitors remain visible with reduced motion. */
+.hero-wildlife:not(.is-active) *{animation-play-state:paused!important}
+.hero-wildlife .is-perched .swallow-body{transform:none}
+.hero-wildlife.is-active .is-perched .swallow-head{animation:swallow-glance 5s ease-in-out infinite}
+.hero-wildlife.is-active .is-perched.is-noticing .swallow-head{animation:swallow-glance 700ms ease-in-out}
+.hero-wildlife.is-active .is-perched .bee-wings{animation:bee-rest 4s ease-in-out infinite}
+@keyframes bee-rest{0%,85%,100%{transform:rotate(35deg) scaleY(.65)}90%,95%{transform:rotate(20deg) scaleY(.8)}}
+@media(prefers-reduced-motion:reduce){.hero-wildlife *{animation:none!important;transition:none!important}}

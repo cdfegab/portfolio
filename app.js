@@ -113,6 +113,7 @@ if(heading&&!motionPreference.matches){
     clearTimeout(timer);
     heading.classList.remove('is-typing');
     typed.remove();
+    heading.dispatchEvent(new Event('hero-typing-complete'));
   };
   const reveal=()=>{
     typed.textContent=text.slice(0,++index);
