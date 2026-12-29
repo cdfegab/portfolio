@@ -17,9 +17,7 @@ const scenes = {
     box(443,30,175,380,box(0,0,175,369,img('confirmation',175,437.5),'','clip'),'border-radius:25px;background:white','clip shadow')+
     box(207,0,204,440,img('callback',204,587.805),'border-radius:31px;background:white','clip shadow')}),
   atm:()=>({w:700,h:700,html:
-    box(0,0,135.352,700,crop('atm',135.352,700,135.352*6.0235,700,0,0))+
-    box(135.35,0,429.297,700,crop('atm',429.297,700,429.297*1.4971,700,-429.297*.2485,0))+
-    box(564.65,0,135.352,700,crop('atm',135.352,700,135.352*6.0235,700,-135.352*5.0235,0))+
+    '<img src="assets/cibc-atm-housing-composite.png" alt="" loading="lazy" decoding="async" style="left:0;top:0;width:700px;height:700px">'+
     box(135.35,146.29,429.297,321.973,img('atmScreen',429.297,321.973),'opacity:.97','clip')}),
   rewards:()=>({w:627.52,h:356.68,html:box(0,0,627.52,356.68,img('rewards',627.52,837.129),'border-radius:2.96px;background:white','clip shadow')+
     box(89.54,209.42,448.44,147.26,img('rewards',750.876,1001.69,-151.22,-451.05),'border-radius:2.96px;background:white','clip shadow')}),
