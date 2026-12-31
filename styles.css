@@ -185,3 +185,75 @@ body:not(.case-page)>footer nav{padding-right:0}
 .hero-wildlife.is-active .is-perched .bee-wings{animation:bee-rest 4s ease-in-out infinite}
 @keyframes bee-rest{0%,85%,100%{transform:rotate(35deg) scaleY(.65)}90%,95%{transform:rotate(20deg) scaleY(.8)}}
 @media(prefers-reduced-motion:reduce){.hero-wildlife *{animation:none!important;transition:none!important}}
+
+/* The phone frame stays separate from the application recording. */
+.phone-preview {
+  border: 2px solid #292929;
+  border-radius: 31px;
+  background: white;
+  pointer-events: none;
+}
+.phone-preview video,
+.phone-preview .phone-poster {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.phone-preview .phone-poster {
+  z-index: 1;
+  transition: opacity .3s ease;
+}
+.phone-preview.playing .phone-poster { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .phone-preview .phone-poster { opacity: 1; transition: none; }
+}
+
+/* EDB mobile screens stay at their original proportions inside the device windows. */
+.edb-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  left: 22px;
+  gap: 28px;
+  pointer-events: none;
+  transition: transform .55s cubic-bezier(.33,1,.38,1);
+}
+.edb-device {
+  position: relative;
+  flex: 0 0 200px;
+  height: 431px;
+  border: 3px solid #25292e;
+  border-radius: 30px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 16px 36px #00000038;
+  transform: rotate(5deg);
+  transition: transform .55s cubic-bezier(.33,1,.38,1);
+  z-index: 4;
+}
+.edb-device:nth-child(even) { transform: rotate(-5deg); }
+.edb-device:nth-child(2) { z-index: 3; }
+.edb-device:nth-child(3) { z-index: 2; }
+.edb-device:nth-child(4) { z-index: 1; }
+.edb-track:not(.edb-moving, .edb-returning) .edb-device:nth-child(4) { visibility: hidden; }
+.edb-device img {
+  width: 100%;
+  height: auto;
+  top: 0;
+  left: 0;
+}
+.edb-track.edb-moving {
+  animation: edb-sweep 13s linear infinite alternate;
+}
+.edb-track.edb-moving .edb-device {
+  transform: rotate(0deg) scale(.96);
+}
+.edb-track.edb-paused { animation-play-state: paused; }
+@keyframes edb-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(-228px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edb-track { animation: none; }
+}

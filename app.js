@@ -1,6 +1,6 @@
 // Artwork is composed from the original Figma image layers and clipping geometry.
 const assets = {
-  scotia:'22a714e8b8231ebc.png', lifestyle:'868ae9fbfca02844.png', bmoDesktop:'e7d24c14db028c5e.png', bmoMobile:'df4a42aedfeb6455.png',
+  scotia:'22a714e8b8231ebc.png',
   assistant:'12ff34b4f90803c6.png', confirmation:'e4d965555158bd5e.png', callback:'2da697812be5ba95.png', atm:'1c517d4776f81b39.png', atmScreen:'cdd0e2c07e5f57a2.png',
   rewards:'6912ac3bcc53add2.png', investor:'cibc-investors-edge-cover-73e35faf.png', quickbooks:'e065a7d55f6e8e53.png', ipad:'07bf23eb57f97acf.png', ipadScreen:'91a29e73e0b6e9fa.png',
   samsung:'15e73189a9705269.png', android:'6477d13fff7ca8e3.png', premium:'a8d0388939fe2d04.png'
@@ -8,14 +8,22 @@ const assets = {
 const box=(x,y,w,h,children='',extra='',classes='')=>`<div class="${classes}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}">${children}</div>`;
 const img=(key,w,h,x=0,y=0)=>`<img src="assets/${assets[key]}" alt="" loading="lazy" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
 const crop=(key,w,h,iw,ih,x,y,extra='')=>box(0,0,w,h,img(key,iw,ih,x,y),extra,'clip');
+const phonePreview = (name, x, y, width, height) => box(x, y, width, height,
+  `<img class="phone-poster" src="assets/${name}.png" alt="" loading="lazy" decoding="async">
+   <video muted loop playsinline preload="none" data-src="assets/${name}.mp4" aria-hidden="true"></video>`,
+  '', 'phone-preview clip shadow');
+
 const scenes = {
   scotia:()=>({w:631.926,h:449,html:box(0,0,631.926,449,img('scotia',631.926,449),'','shadow')}),
-  bmo:()=>({w:870.4,h:870.4,html:img('lifestyle',870.4,870.4)+
-    box(382,229,338.3,211.65,img('bmoDesktop',269.061,211.65,34.62),'background:#fbfbfb;opacity:.96;transform:rotate(1.01deg) skewX(-.61deg)','clip')+
-    box(245.15,286.89,88.4,196.35,img('bmoMobile',88.4,258.364),'background:#fbfbfb;opacity:.96;border-radius:10.2px;transform:rotate(3.3deg) skewX(-1.92deg)','clip')}),
+  bmo:()=>({
+    w:700,h:540,
+    html:`<div class="edb-track">${[
+      'step1-92','comparison-96','explore-98','customer-104'
+    ].map(screen=>`<div class="edb-device"><img src="assets/edb-${screen}.png" alt="" decoding="async"></div>`).join('')}</div>`
+  }),
   assistant:()=>({w:618,h:440,html:box(0,30,175,380,img('assistant',175,380.116),'border-radius:25px;background:white','clip shadow')+
     box(443,30,175,380,box(0,0,175,369,img('confirmation',175,437.5),'','clip'),'border-radius:25px;background:white','clip shadow')+
-    box(207,0,204,440,img('callback',204,587.805),'border-radius:31px;background:white','clip shadow')}),
+    phonePreview('cibc-digital-callback',207,0,204,440)}),
   atm:()=>({w:700,h:700,html:
     '<img src="assets/cibc-atm-housing-composite.png" alt="" loading="lazy" decoding="async" style="left:0;top:0;width:700px;height:700px">'+
     box(135.35,146.29,429.297,321.973,img('atmScreen',429.297,321.973),'opacity:.97','clip')}),
@@ -64,8 +72,34 @@ document.querySelector('.projects').innerHTML=projects.map(([company,title,key])
   return `<article class="project" data-project="${key}"><a class="project-link" href="project.html?project=${encodeURIComponent(projectLinks[key])}" aria-label="View ${company}: ${title.join(' ')}"><div class="project-heading"><h2>${company}</h2><p class="project-title">${title.map(t=>`<span>${t}</span>`).join('')}</p></div><div class="artwork" role="img" aria-label="${company}: ${title.join(' ')} project preview"><div class="scene" style="width:${s.w}px;height:${s.h}px">${s.html}</div></div></a></article>`;
 }).join('');
 
+// Load recordings only when visible and leave their posters in place until playback.
+const reducePlayback = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.phone-preview').forEach(frame => {
+  const video = frame.querySelector('video');
+  let visible = false;
+  const updatePlayback = () => {
+    if (!visible || document.hidden || reducePlayback.matches) {
+      video.pause();
+      if (reducePlayback.matches) frame.classList.remove('playing');
+      return;
+    }
+    if (!video.src) video.src = video.dataset.src;
+    video.play().catch(() => frame.classList.remove('playing'));
+  };
+  video.addEventListener('playing', () => {
+    if (!reducePlayback.matches) frame.classList.add('playing');
+  });
+  video.addEventListener('error', () => frame.classList.remove('playing'));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(frame);
+  document.addEventListener('visibilitychange', updatePlayback);
+  reducePlayback.addEventListener('change', updatePlayback);
+});
+
 // Scale each fixed artwork composition, keeping the page layout fluid.
-const mobileScale={scotia:172/449,bmo:430.08/870.4,assistant:.43,atm:366/700,rewards:322.24/627.52,investor:366/700,quickbooks:322.24/627.52,ipad:.4,android:200/422.4,premium:.5};
+const mobileScale={scotia:172/449,assistant:.43,atm:366/700,rewards:322.24/627.52,investor:366/700,quickbooks:322.24/627.52,ipad:.4,android:200/422.4,premium:.5};
 function resizeArtwork(){
   const mobile=window.matchMedia('(max-width:600px)').matches;
   document.querySelectorAll('.project').forEach(card=>{
@@ -73,7 +107,7 @@ function resizeArtwork(){
     const width=art.clientWidth;
     let scale=mobile?mobileScale[key]*width/366:Math.min(1,width/700);
     let offset=0;
-    if(key==='bmo'){scale=mobile?width/366*mobileScale.bmo:width/700;offset=mobile?16.8*width/366:0;}
+    if(key==='bmo') scale=Math.min(width/700,art.clientHeight/540);
     if(key==='atm'){scale=width/700;offset=mobile?22.34*width/366:42.7246*width/700;}
     if(key==='scotia'&&mobile)offset=-8;
     if((key==='rewards'||key==='quickbooks'))offset=mobile?2.85:5.55;
@@ -87,6 +121,53 @@ function resizeArtwork(){
 }
 new ResizeObserver(resizeArtwork).observe(document.querySelector('.projects'));
 resizeArtwork();
+
+// The reference scrolls on hover. Touchscreens run the same sweep in view.
+const edbCard = document.querySelector('[data-project="bmo"]');
+const edbTrack = edbCard.querySelector('.edb-track');
+const edbHover = matchMedia('(hover:hover) and (pointer:fine)');
+let edbInView = false;
+let edbHovered = false;
+let edbReturn;
+function updateEdbMotion() {
+  const active = edbInView && !document.hidden && !reducePlayback.matches;
+  const moving = !reducePlayback.matches && (edbHovered || !edbHover.matches);
+  if (edbReturn && (!active || moving)) {
+    edbReturn.cancel();
+    edbReturn = undefined;
+    edbTrack.classList.remove('edb-returning');
+  }
+  if (!moving && edbTrack.classList.contains('edb-moving') && active) {
+    // Continue from the exact hover position when returning to the initial stack.
+    const position = getComputedStyle(edbTrack).transform;
+    edbTrack.classList.add('edb-returning');
+    edbTrack.classList.remove('edb-moving');
+    edbReturn = edbTrack.animate([{transform:position},{transform:'none'}], {
+      duration:550, easing:'cubic-bezier(.33,1,.38,1)'
+    });
+    edbReturn.onfinish = () => {
+      edbTrack.classList.remove('edb-returning');
+      edbReturn = undefined;
+    };
+  }
+  edbTrack.classList.toggle('edb-paused', !active);
+  edbTrack.classList.toggle('edb-moving', moving);
+}
+new IntersectionObserver(([entry]) => {
+  edbInView = entry.isIntersecting;
+  updateEdbMotion();
+}).observe(edbCard.querySelector('.artwork'));
+edbCard.addEventListener('pointerenter', event => {
+  edbHovered = event.pointerType === 'mouse';
+  updateEdbMotion();
+});
+edbCard.addEventListener('pointerleave', () => {
+  edbHovered = false;
+  updateEdbMotion();
+});
+document.addEventListener('visibilitychange', updateEdbMotion);
+reducePlayback.addEventListener('change', updateEdbMotion);
+edbHover.addEventListener('change', updateEdbMotion);
 const toggle=document.querySelector('.principles-toggle');
 toggle.addEventListener('click',()=>{
   const expanded=toggle.getAttribute('aria-expanded')!=='true';
