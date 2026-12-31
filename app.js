@@ -2,8 +2,7 @@
 const assets = {
   scotia:'22a714e8b8231ebc.png',
   assistant:'12ff34b4f90803c6.png', confirmation:'e4d965555158bd5e.png', callback:'2da697812be5ba95.png', atm:'1c517d4776f81b39.png', atmScreen:'cdd0e2c07e5f57a2.png',
-  rewards:'6912ac3bcc53add2.png', investor:'cibc-investors-edge-cover-73e35faf.png', quickbooks:'e065a7d55f6e8e53.png', ipad:'07bf23eb57f97acf.png', ipadScreen:'91a29e73e0b6e9fa.png',
-  samsung:'15e73189a9705269.png', android:'6477d13fff7ca8e3.png', premium:'a8d0388939fe2d04.png'
+  rewards:'6912ac3bcc53add2.png', investor:'cibc-investors-edge-cover-73e35faf.png', quickbooks:'e065a7d55f6e8e53.png', ipad:'07bf23eb57f97acf.png', ipadScreen:'91a29e73e0b6e9fa.png'
 };
 const box=(x,y,w,h,children='',extra='',classes='')=>`<div class="${classes}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}">${children}</div>`;
 const img=(key,w,h,x=0,y=0)=>`<img src="assets/${assets[key]}" alt="" loading="lazy" decoding="async" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
@@ -36,12 +35,13 @@ const scenes = {
     box(12.52,12.44,357.596,475.127,'','background:#040405;border-radius:17px')+
     box(15.02,14.94,352.596,470.127,crop('ipadScreen',352.596,470.127,352.596*2.1008,470.127*1.5756,-352.596*.549,-470.127*.2857),'border-radius:13.622px','clip'),
     'border-radius:24.256px;filter:drop-shadow(0 11px 17.5px #10182830)','clip')}),
-  android:()=>({w:647.181,h:422.4,html:[-32.08,-176.59,-315.03].map((offset,i)=>box(i*222.765,0,201.647,422.4,
-    crop('samsung',201.647,422.4,201.647*4.2996,422.4*1.1556,-201.647*2.7358,-422.4*.0858)+
-    box(5.26,4.14,191.136,414.128,box(0,37.47,191.136,339.184,crop('android',191.136,339.184,191.136*4.6243,339.184*1.7704,191.136*offset/100,-339.184*.386)),'background:#050608;border-radius:15.84px','clip')+
-    box(95.94,10.38,9.768,9.768,crop('samsung',9.768,9.768,9.768*92.5926,9.768*52.1296,-9.768*69.1667,-9.768*5.0185),'border-radius:4.884px','clip'),
-    'border-radius:19.36px','clip shadow')).join('')}),
-  premium:()=>({w:191.733,h:400,html:box(0,3.76,191.733,392.482,crop('premium',191.733,392.482,191.733*2.867,392.482*1.1429,-191.733*.9381,-392.482*.0728),'border-radius:27px','clip shadow')})
+  android: () => ({
+    w: 1280, h: 720,
+    html: `<div class="weather-preview">
+      <img class="phone-poster" src="assets/case-studies/The-Weather-Network-Mobile-Experience/weather-network-poster.webp" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="assets/case-studies/The-Weather-Network-Mobile-Experience/weather-network-cover-loop.mp4" aria-hidden="true"></video>
+    </div>`
+  })
 };
 const projectLinks={
   scotia:'Problem-Loan-Management-Application',
@@ -52,8 +52,7 @@ const projectLinks={
   investor:'CIBC-Investor-s-Edge-projects',
   quickbooks:'QuickBooks',
   ipad:'iPad-Weather-app-redesigned',
-  android:'The-Weather-Network-for-Android',
-  premium:'Premium-takeover'
+  android:'The-Weather-Network-Mobile-Experience'
 };
 const projects=[
   ['Scotiabank',['Problem Loan Management','Application'],'scotia'],
@@ -64,8 +63,7 @@ const projects=[
   ['CIBC',["CIBC Investor’s Edge",'projects'],'investor'],
   ['Intuit',['QuickBooks web','and campaigns'],'quickbooks'],
   ['The weather network',['iPad Weather app','redesigned'],'ipad'],
-  ['Pelmorex',['The Weather Network','APP for Android'],'android'],
-  ['The weather network',['Weather Premium','app takeover'],'premium']
+  ['The Weather Network — Mobile Experience',['Android App Design &','Premium Experiences'],'android']
 ];
 document.querySelector('.projects').innerHTML=projects.map(([company,title,key])=>{
   const s=scenes[key]();
@@ -74,7 +72,7 @@ document.querySelector('.projects').innerHTML=projects.map(([company,title,key])
 
 // Load recordings only when visible and leave their posters in place until playback.
 const reducePlayback = matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.phone-preview').forEach(frame => {
+document.querySelectorAll('.phone-preview, .weather-preview').forEach(frame => {
   const video = frame.querySelector('video');
   let visible = false;
   let pending = false;
@@ -131,12 +129,16 @@ document.querySelectorAll('.phone-preview').forEach(frame => {
 });
 
 // Scale each fixed artwork composition, keeping the page layout fluid.
-const mobileScale={scotia:172/449,assistant:.43,atm:366/700,rewards:322.24/627.52,investor:366/700,quickbooks:322.24/627.52,ipad:.4,android:200/422.4,premium:.5};
+const mobileScale={scotia:172/449,assistant:.43,atm:366/700,rewards:322.24/627.52,investor:366/700,quickbooks:322.24/627.52,ipad:.4};
 function resizeArtwork(){
   const mobile=window.matchMedia('(max-width:600px)').matches;
   document.querySelectorAll('.project').forEach(card=>{
     const key=card.dataset.project,art=card.querySelector('.artwork'),scene=card.querySelector('.scene');
     const width=art.clientWidth;
+    if (key === 'android') {
+      scene.style.setProperty('--scale', Math.min(width / 1280, art.clientHeight / 720));
+      return;
+    }
     let scale=mobile?mobileScale[key]*width/366:Math.min(1,width/700);
     let offset=0;
     if(key==='bmo') scale=Math.min(width/700,art.clientHeight/540);
