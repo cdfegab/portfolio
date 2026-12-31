@@ -217,7 +217,7 @@ body:not(.case-page)>footer nav{padding-right:0}
   left: 22px;
   gap: 28px;
   pointer-events: none;
-  transition: transform .55s cubic-bezier(.33,1,.38,1);
+  transition: transform 457ms cubic-bezier(.33,1,.38,1);
 }
 .edb-device {
   position: relative;
@@ -229,7 +229,7 @@ body:not(.case-page)>footer nav{padding-right:0}
   background: white;
   box-shadow: 0 16px 36px #00000038;
   transform: rotate(5deg);
-  transition: transform .55s cubic-bezier(.33,1,.38,1);
+  transition: transform 457ms cubic-bezier(.33,1,.38,1);
   z-index: 4;
 }
 .edb-device:nth-child(even) { transform: rotate(-5deg); }
@@ -244,7 +244,7 @@ body:not(.case-page)>footer nav{padding-right:0}
   left: 0;
 }
 .edb-track.edb-moving {
-  animation: edb-sweep 13s linear infinite alternate;
+  animation: edb-sweep 10.8s linear infinite alternate;
 }
 .edb-track.edb-moving .edb-device {
   transform: rotate(0deg) scale(.96);

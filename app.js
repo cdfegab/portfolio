@@ -77,24 +77,56 @@ const reducePlayback = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.phone-preview').forEach(frame => {
   const video = frame.querySelector('video');
   let visible = false;
+  let pending = false;
+  let generation = 0;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+  const canPlay = () => visible && !document.hidden && !reducePlayback.matches;
   const updatePlayback = () => {
-    if (!visible || document.hidden || reducePlayback.matches) {
+    if (!canPlay()) {
+      generation++;
+      pending = false;
       video.pause();
-      if (reducePlayback.matches) frame.classList.remove('playing');
+      frame.classList.remove('playing');
       return;
     }
-    if (!video.src) video.src = video.dataset.src;
-    video.play().catch(() => frame.classList.remove('playing'));
+    if (!video.getAttribute('src')) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+    if (pending || !video.paused) return;
+    video.muted = true;
+    const attempt = ++generation;
+    pending = true;
+    video.play().then(() => {
+      if (!canPlay()) video.pause();
+    }).catch(() => {
+      if (attempt === generation) frame.classList.remove('playing');
+    }).finally(() => {
+      if (attempt === generation) pending = false;
+    });
   };
   video.addEventListener('playing', () => {
-    if (!reducePlayback.matches) frame.classList.add('playing');
+    if (canPlay()) frame.classList.add('playing');
+    else video.pause();
   });
+  // Retry when loading finishes if an early autoplay attempt was rejected.
+  video.addEventListener('canplay', updatePlayback);
+  video.addEventListener('pause', () => frame.classList.remove('playing'));
   video.addEventListener('error', () => frame.classList.remove('playing'));
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updatePlayback();
   }).observe(frame);
   document.addEventListener('visibilitychange', updatePlayback);
+  window.addEventListener('pageshow', updatePlayback);
+  window.addEventListener('pagehide', () => {
+    generation++;
+    pending = false;
+    video.pause();
+    frame.classList.remove('playing');
+  });
   reducePlayback.addEventListener('change', updatePlayback);
 });
 
@@ -143,7 +175,7 @@ function updateEdbMotion() {
     edbTrack.classList.add('edb-returning');
     edbTrack.classList.remove('edb-moving');
     edbReturn = edbTrack.animate([{transform:position},{transform:'none'}], {
-      duration:550, easing:'cubic-bezier(.33,1,.38,1)'
+      duration:457, easing:'cubic-bezier(.33,1,.38,1)'
     });
     edbReturn.onfinish = () => {
       edbTrack.classList.remove('edb-returning');
