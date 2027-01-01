@@ -7,7 +7,7 @@ const summaries = {
   ],
   'fund-tracker': [
     'Banking teams worked agent by agent, and GRM reviewers exported two sets of records to compare changes in Excel. Even finding the right fund could mean repeating a search.',
-    'As sole Product Designer, I mapped both teams’ workflows, reorganized the application and built interactive prototypes with input from business stakeholders and engineers.',
+    'As sole Product Designer, I built the redesign from the ground up: mapping both teams’ workflows, restructuring the information architecture, defining interactions and building high-fidelity prototypes in collaboration with business stakeholders and engineers.',
     'I proposed searching across agents in Fund and Attributes while keeping Limits, Tenor and MRP processing scoped to one agent. That widened discovery within the existing processing rules.',
     'The redesign proposes saved filters, clearer statuses and easier access to history. Approval and release status remain unconfirmed.'
   ],

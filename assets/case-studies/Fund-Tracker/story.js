@@ -98,6 +98,7 @@ export function renderFundTracker(article) {
     <header class="ft-heading">
       <p class="ft-brand">${title}</p>
       <h1>How Banking and GRM teams manage fund changes</h1>
+      <p class="ft-role"><strong>Sole Product Designer</strong><span>End-to-end redesign from the ground up</span></p>
       <p class="ft-tags">Enterprise UX · Financial Technology · Legacy Modernization · Design Systems</p>
       <div class="ft-notice ft-note" role="note" aria-labelledby="ft-notice-title">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg>
@@ -111,7 +112,7 @@ export function renderFundTracker(article) {
       <p>The central design question was where to keep that work together and where to ask someone to narrow their focus. A search could span agents. Updating a limit still depended on knowing which agent and facility the change belonged to.</p></div>
       <aside><p class="ft-label">Role</p><h3>Sole Product Designer<br>Scotiabank Risk Technology</h3>
       <p class="ft-label">End-to-end design ownership</p>
-      <p>As the sole Product Designer on Fund Tracker, I led the end-to-end redesign of the application, from understanding legacy workflows and identifying usability challenges to restructuring the information architecture, defining interaction patterns, designing high-fidelity interfaces and developing interactive prototypes.</p>
+      <p>As the sole Product Designer on Fund Tracker, I built the redesign from the ground up. I owned the end-to-end UX and UI, from understanding legacy workflows and identifying usability challenges to restructuring the information architecture, defining interaction patterns, designing high-fidelity interfaces and developing interactive prototypes.</p>
       <p>I collaborated closely with business stakeholders and engineering teams to balance user needs, complex financial requirements and technical constraints throughout the redesign process.</p>
       <nav aria-label="Case study highlights">
         <a href="#ft-research">User research &amp; journey mapping ↓</a>

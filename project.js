@@ -143,7 +143,7 @@ try {
     } else if (part.trim()) addText(part.trim());
   }
   }
-  addProjectGlance(article, project.slug);
+  if (project.slug !== 'Problem-Loan-Management-Application') addProjectGlance(article, project.slug);
   if (project.slug === 'fund-tracker') {
     const { mountFundDemo } = await import('./assets/case-studies/Fund-Tracker/demo.js');
     mountFundDemo(article);

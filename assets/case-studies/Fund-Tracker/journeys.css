@@ -90,3 +90,7 @@ body:has(.fj-dialog[open]) {overflow:hidden}
   .fj-excel ul,.fj-pairs>div {grid-template-columns:1fr;gap:16px}
   .fj-dialog {width:98vw;max-width:98vw}
 }
+
+/* Visible end-to-end design ownership in the project header. */
+.fund-case .ft-role{font-size:clamp(16px,1.45vw,20px);line-height:1.45;margin:-10px 0 12px}.fund-case .ft-role strong{font-weight:700}.fund-case .ft-role span{font-size:.86em;color:#5c5752}.fund-case .ft-role span:before{content:" · "}
+@media(max-width:700px){.fund-case .ft-role{margin:-8px 0 12px}.fund-case .ft-role span{display:block}.fund-case .ft-role span:before{content:""}}

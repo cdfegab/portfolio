@@ -74,7 +74,9 @@ const projects=[
 ];
 document.querySelector('.projects').innerHTML=projects.map(([company,title,key])=>{
   const s=scenes[key]();
-  return `<article class="project" data-project="${key}"><a class="project-link" href="project.html?project=${encodeURIComponent(projectLinks[key])}" aria-label="View ${company}: ${title.join(' ')}${['fundTracker','bmo','assistant'].includes(key)?' · Interactive prototype available':''}"><div class="project-heading"><h2>${company}</h2><p class="project-title">${title.map(t=>`<span>${t}</span>`).join('')}</p></div><div class="artwork" role="img" aria-label="${company}: ${title.join(' ')} project preview"><div class="scene" style="width:${s.w}px;height:${s.h}px">${s.html}</div>${['fundTracker','bmo','assistant'].includes(key)?'<span class="project-prototype-badge"><span aria-hidden="true" class="project-prototype-dot"></span> Interactive prototype <span aria-hidden="true">↗</span></span>':''}</div></a></article>`;
+  const hasPrototype = ['scotia','fundTracker','bmo','assistant'].includes(key);
+  const projectHref = 'project.html?project=' + encodeURIComponent(projectLinks[key]);
+  return `<article class="project" data-project="${key}"><a class="project-link" href="${projectHref}" aria-label="View ${company}: ${title.join(' ')}${hasPrototype?' · Interactive prototype available':''}"><div class="project-heading"><h2>${company}</h2><p class="project-title">${title.map(t=>`<span>${t}</span>`).join('')}</p></div><div class="artwork" role="img" aria-label="${company}: ${title.join(' ')} project preview"><div class="scene" style="width:${s.w}px;height:${s.h}px">${s.html}</div>${hasPrototype?'<span class="project-prototype-badge"><span aria-hidden="true" class="project-prototype-dot"></span> Interactive prototype <span aria-hidden="true">↗</span></span>':''}</div></a></article>`;
 }).join('');
 
 // Load recordings only when visible and leave their posters in place until playback.
