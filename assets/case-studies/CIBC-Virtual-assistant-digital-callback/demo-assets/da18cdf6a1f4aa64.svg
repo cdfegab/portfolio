@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Outlined/quick-tip">
+<g id="Vector">
+<path d="M12 4.8C8.02355 4.8 4.8 8.02355 4.8 12C4.8 15.9765 8.02355 19.2 12 19.2C15.9765 19.2 19.2 15.9765 19.2 12C19.2 8.02355 15.9765 4.8 12 4.8ZM4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="#383B3E"/>
+<path d="M12.8 8.4C12.8 8.84183 12.4418 9.2 12 9.2C11.5582 9.2 11.2 8.84183 11.2 8.4C11.2 7.95817 11.5582 7.6 12 7.6C12.4418 7.6 12.8 7.95817 12.8 8.4Z" fill="#383B3E"/>
+<path d="M11.2 10.4H12.8V16H11.2V10.4Z" fill="#383B3E"/>
+</g>
+</g>
+</svg>

@@ -6,8 +6,8 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (hero && sky && heading && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
   const visitors = [
-    {el:sky.querySelector('.hero-swallow'), word:'Senior', foot:44/54, center:40/72, side:-1, rest:2100},
-    {el:sky.querySelector('.hero-bee'), word:'Wendy', foot:33/38, center:22/48, side:1, rest:1350}
+    {el:sky.querySelector('.hero-swallow'), word:'complex', foot:44/54, center:40/72, side:-1, rest:2100},
+    {el:sky.querySelector('.hero-bee'), word:'I', foot:33/38, center:22/48, side:1, rest:1350}
   ];
   let ready=false, inView=false, begun=false, current=0, phase='waiting';
   let animation=null, timer, deadline=0, remaining=0, pending=null;
@@ -106,7 +106,11 @@ if (hero && sky && heading && 'IntersectionObserver' in window && 'ResizeObserve
     const exitSide=-visitor.side;
     const edge=exitSide<0 ? -target.width-12 : target.bounds.width+12;
     visitor.el.style.transform=departing?pose(edge,target.y):pose(target.x,target.y);
-    const duration=Math.min(6500,(current?1550:950)+Math.abs(edge-target.x)*(current?3.6:2.7));
+    // The bee travels from the opposite edge when arriving; use the actual path length.
+    const beeEdge=departing?edge:(visitor.side<0?-target.width-12:target.bounds.width+12);
+    const duration=current===1
+      ? Math.min(7600,1700+Math.abs(beeEdge-target.x)*3.9)
+      : Math.min(6500,950+Math.abs(edge-target.x)*2.7);
     if (motion.matches || !visitor.el.animate) {
       if (departing) exited();
       else {

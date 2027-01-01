@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Outlined/delete">
+<g id="Vector">
+<path d="M8 19V11H9V19H8Z" fill="#383B3E"/>
+<path d="M15 19V11H16V19H15Z" fill="#383B3E"/>
+<path d="M11.5 11V19H12.5V11H11.5Z" fill="#383B3E"/>
+<path d="M9.5 2C9.22386 2 9 2.22386 9 2.5V5H4V6H20V5H15V2.5C15 2.22386 14.7761 2 14.5 2H9.5ZM14 5V3H10V5H14Z" fill-rule="evenodd" clip-rule="evenodd" fill="#383B3E"/>
+<path d="M5.5 8C5.22386 8 5 8.22386 5 8.5V19.5C5 20.8807 6.11929 22 7.5 22H16.5C17.8807 22 19 20.8807 19 19.5V8.5C19 8.22386 18.7761 8 18.5 8H5.5ZM18 9H6V19.5C6 20.3284 6.67157 21 7.5 21H16.5C17.3284 21 18 20.3284 18 19.5V9Z" fill-rule="evenodd" clip-rule="evenodd" fill="#383B3E"/>
+</g>
+</g>
+</svg>

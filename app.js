@@ -1,6 +1,8 @@
 // Artwork is composed from the original Figma image layers and clipping geometry.
 const assets = {
   scotia:'22a714e8b8231ebc.png',
+  fundWorkspace:'case-studies/Fund-Tracker/fund-clean.png',
+  fundEditor:'case-studies/Fund-Tracker/editor-clean.png',
   assistant:'12ff34b4f90803c6.png', confirmation:'e4d965555158bd5e.png', callback:'2da697812be5ba95.png', atm:'1c517d4776f81b39.png', atmScreen:'cdd0e2c07e5f57a2.png',
   rewards:'6912ac3bcc53add2.png', investor:'cibc-investors-edge-cover-73e35faf.png', quickbooks:'e065a7d55f6e8e53.png', ipad:'07bf23eb57f97acf.png', ipadScreen:'91a29e73e0b6e9fa.png'
 };
@@ -14,6 +16,9 @@ const phonePreview = (name, x, y, width, height) => box(x, y, width, height,
 
 const scenes = {
   scotia:()=>({w:631.926,h:449,html:box(0,0,631.926,449,img('scotia',631.926,449),'','shadow')}),
+  fundTracker:()=>({w:700,h:540,html:
+    box(28,32,612,445.825,img('fundWorkspace',612,445.825),'','clip shadow fund-base')+
+    box(342,230,330,271.908,img('fundEditor',330,271.908),'','clip shadow fund-detail')}),
   bmo:()=>({
     w:700,h:540,
     html:`<div class="edb-track">${[
@@ -45,6 +50,7 @@ const scenes = {
 };
 const projectLinks={
   scotia:'Problem-Loan-Management-Application',
+  fundTracker:'fund-tracker',
   bmo:'EDB-Product-Transfer-User-Research',
   assistant:'CIBC-Virtual-assistant-digital-callback',
   atm:'CIBC-ATM-Design-Library',
@@ -55,19 +61,20 @@ const projectLinks={
   android:'The-Weather-Network-Mobile-Experience'
 };
 const projects=[
+  ['Scotiabank — Fund Tracker Redesign',['Enterprise Financial Workflows ·','Legacy Modernization · UX/UI Design'],'fundTracker'],
   ['Scotiabank',['Problem Loan Management','Application'],'scotia'],
   ['Bank of Montreal',['EDB Product Transfer +','User Research'],'bmo'],
-  ['CIBC',['Virtual assistant -','digital callback'],'assistant'],
+  ['CIBC',['Virtual assistant','Digital callback'],'assistant'],
   ['CIBC',['CIBC ATM Design','Library'],'atm'],
   ['CIBC',['Aventura Rewards','Hub'],'rewards'],
   ['CIBC',["CIBC Investor’s Edge",'projects'],'investor'],
   ['Intuit',['QuickBooks web','and campaigns'],'quickbooks'],
-  ['The weather network',['iPad Weather app','redesigned'],'ipad'],
-  ['The Weather Network — Mobile Experience',['Android App Design &','Premium Experiences'],'android']
+  ['The Weather Network — Mobile Experience',['Android App Design &','Premium Experiences'],'android'],
+  ['The Weather Network',['iPad Weather app','redesigned'],'ipad']
 ];
 document.querySelector('.projects').innerHTML=projects.map(([company,title,key])=>{
   const s=scenes[key]();
-  return `<article class="project" data-project="${key}"><a class="project-link" href="project.html?project=${encodeURIComponent(projectLinks[key])}" aria-label="View ${company}: ${title.join(' ')}"><div class="project-heading"><h2>${company}</h2><p class="project-title">${title.map(t=>`<span>${t}</span>`).join('')}</p></div><div class="artwork" role="img" aria-label="${company}: ${title.join(' ')} project preview"><div class="scene" style="width:${s.w}px;height:${s.h}px">${s.html}</div></div></a></article>`;
+  return `<article class="project" data-project="${key}"><a class="project-link" href="project.html?project=${encodeURIComponent(projectLinks[key])}" aria-label="View ${company}: ${title.join(' ')}${['fundTracker','bmo','assistant'].includes(key)?' · Interactive prototype available':''}"><div class="project-heading"><h2>${company}</h2><p class="project-title">${title.map(t=>`<span>${t}</span>`).join('')}</p></div><div class="artwork" role="img" aria-label="${company}: ${title.join(' ')} project preview"><div class="scene" style="width:${s.w}px;height:${s.h}px">${s.html}</div>${['fundTracker','bmo','assistant'].includes(key)?'<span class="project-prototype-badge"><span aria-hidden="true" class="project-prototype-dot"></span> Interactive prototype <span aria-hidden="true">↗</span></span>':''}</div></a></article>`;
 }).join('');
 
 // Load recordings only when visible and leave their posters in place until playback.
@@ -141,7 +148,7 @@ function resizeArtwork(){
     }
     let scale=mobile?mobileScale[key]*width/366:Math.min(1,width/700);
     let offset=0;
-    if(key==='bmo') scale=Math.min(width/700,art.clientHeight/540);
+    if(key==='bmo'||key==='fundTracker') scale=Math.min(width/700,art.clientHeight/540);
     if(key==='atm'){scale=width/700;offset=mobile?22.34*width/366:42.7246*width/700;}
     if(key==='scotia'&&mobile)offset=-8;
     if((key==='rewards'||key==='quickbooks'))offset=mobile?2.85:5.55;
