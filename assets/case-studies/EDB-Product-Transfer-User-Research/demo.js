@@ -40,7 +40,7 @@ const chevron=expanded=>ico(expanded?'a4ec6a1b9e3bf7ac':'fd5e61e71bb2e515','ep-c
 const btn=(label,action,cls='',attr='')=>`<button type="button" class="ep-btn ${cls}" data-ep-action="${action}" ${attr}>${label}</button>`;
 const price=p=>`<div class="ep-price"><b>$${p.fee}</b> monthly fee</div>${p.balance?`<div class="ep-balance">or $0 with min. $${p.balance} balance ${btn(ico(icons.info),'balance','ep-icon-button','aria-label="Minimum balance information" data-balance="'+p.balance+'"')}</div>`:''}`;
 function mountDemo(root){
- let scenario='recommended',current='Performance',selected='Premium',screen='select',compareTarget='Premium',returnScreen='select',selectionPage='select',consent1=false,consent2=false,showCurrent=false,expandedGroups=new Set(rows.map(x=>x[0])),entry='recommendation';
+ let scenario='recommended',current='Performance',selected='Premium',screen='select',compareTarget='Premium',returnScreen='select',selectionPage='select',consent1=false,consent2=false,showCurrent=false,expandedGroups=new Set(rows.map(x=>x[0]));
  const stage=root.querySelector('.ep-screen'), status=root.querySelector('.ep-status'), dialog=root.querySelector('.ep-dialog'), details=root.querySelector('.ep-dialog-body');
  function reset(s){scenario=s;current=s==='recommended'?'Performance':'Practical';selected=s==='recommended'?'Premium':'';screen=s==='recommended'?'select':'entry';compareTarget=s==='recommended'?'Premium':'Plus';returnScreen='select';selectionPage='select';consent1=false;consent2=false;showCurrent=false;expandedGroups=new Set(rows.map(x=>x[0]));render()}
  function changeSelected(p){if(selected!==p){consent1=false;consent2=false}selected=p}

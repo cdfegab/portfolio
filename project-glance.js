@@ -1,10 +1,4 @@
 const summaries = {
-  'Problem-Loan-Management-Application': [
-    'Loan teams had to follow financial data across four levels of a loan record. Entering the same recovery assumptions for each availment added work before approval.',
-    'I mapped the approval paths and designed the recovery, collateral and adjustment screens. Business analysts and developers helped me translate the financial rules into editable fields and validation.',
-    'I moved shared inputs to the connection level and kept allocation percentages beside each availment. Reviewers could check a single recovery schedule and still see where each amount went.',
-    'Scotiabank launched PLM on its internal banking platform. Teams now have a common workspace for recovery allocations and approval decisions.'
-  ],
   'fund-tracker': [
     'Banking teams worked agent by agent, and GRM reviewers exported two sets of records to compare changes in Excel. Even finding the right fund could mean repeating a search.',
     'As sole Product Designer, I built the redesign from the ground up: mapping both teams’ workflows, restructuring the information architecture, defining interactions and building high-fidelity prototypes in collaboration with business stakeholders and engineers.',

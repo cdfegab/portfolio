@@ -64,9 +64,6 @@
 .ft-demo .ft-demo-scroll{display:none;font-size:12px;color:#535e6c;padding:8px 12px;margin:0}
 @media(max-width:768px){.ft-demo .ft-demo-scroll{display:block}}
 .ft-demo-shell{display:flex;border:1px solid #dce0e5;background:#f1f2f4;color:#172033;min-width:0;font-family:Arial,sans-serif}
-.ft-demo-sidebar{flex:0 0 160px;background:#fafafa;border-right:1px solid #dce0e5;display:flex;flex-direction:column;gap:8px;padding:0 10px;font-size:13px}
-.ft-demo-sidebar strong{font-size:17px;padding:18px 5px;border-bottom:1px solid #ddd;margin:0 -10px 8px;padding-left:14px}
-.ft-demo-sidebar span{padding:10px 8px}.ft-demo-sidebar .active{background:#fcecef;color:#c8102e;border-radius:4px}
 .ft-demo-main{flex:1;min-width:0;padding:16px}
 .ft-demo-workspace-title{font-size:28px;font-weight:700;letter-spacing:-.6px;margin-bottom:14px}
 .ft-demo-ui{background:#fafafa;border-radius:5px;overflow:hidden}
@@ -78,13 +75,11 @@
 .ft-demo-bar{background:white;padding:10px 8px}
 .ft-demo-grid{background:white;font-size:11px;color:#465266}
 .ft-demo th,.ft-demo td{border:1px solid #e0e3e8;padding:7px 9px}
-.ft-demo-legacy .ft-demo-sidebar{display:none}
 .ft-demo-legacy .ft-demo-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ft-demo-shell:has(.ft-demo-legacy){background:#eee}
 .ft-demo-shell:has(.ft-demo-legacy) .ft-demo-main{padding:6px}
-.ft-demo-legacy .ft-demo-tabs .ft-demo-active{background:#c8102e}
-@media(max-width:900px){.ft-demo-sidebar{flex-basis:110px;font-size:11px;padding:0 5px}.ft-demo-sidebar strong{font-size:12px;margin:0;padding:12px 3px}.ft-demo-main{padding:10px}.ft-demo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ft-demo-sidebar{display:none}.ft-demo-main{padding:8px}.ft-demo-workspace-title{font-size:21px}.ft-demo-legacy .ft-demo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ft-demo-main{padding:10px}.ft-demo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ft-demo-main{padding:8px}.ft-demo-workspace-title{font-size:21px}.ft-demo-legacy .ft-demo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ft-demo-main{width:100%}
 .ft-demo-actions-label{display:flex;flex-wrap:wrap;gap:6px}
 .ft-demo-actions-label button:disabled{opacity:.55;cursor:not-allowed;color:#c8102e;background:#fff;border:1px solid #dce0e5;border-radius:4px;padding:8px 12px}
@@ -244,7 +239,6 @@
 @media(forced-colors:active){.ft-demo [data-version=after] .ft-demo-filters select{appearance:auto;-webkit-appearance:auto;background-image:none}}
 
 /* Portfolio comparison teaser */
-/* Local preview only: preserve the existing editorial typography and UI. */
 .ft-demo-entry.prototype-preview-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,42px);padding:24px 0;margin-top:32px;border-block:1px solid #d9d7d4}
 .prototype-preview-copy .prototype-preview-eyebrow{font:400 12px/1.5 var(--mono);color:#a62f28;letter-spacing:.015em;margin:0 0 10px}
 .prototype-preview-copy h3{font:400 clamp(26px,3vw,39px)/1.08 'Apple Garamond',Georgia,serif;letter-spacing:-.035em;margin:0 0 10px;text-wrap:balance}
@@ -254,7 +248,7 @@
 .prototype-preview-mini img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 22%;border:1px solid #d7dadd}
 .prototype-preview-mini figcaption{font:400 11px/1.4 var(--mono);color:#59564f;margin-top:7px}
 @media(max-width:720px){.ft-demo-entry.prototype-preview-entry{grid-template-columns:minmax(0,1fr);gap:17px;padding:18px 0;margin-top:22px}.prototype-preview-copy>p:not(.prototype-preview-eyebrow){max-width:none}.prototype-preview-mini{width:100%}}
-@media(max-width:600px){.project .prototype-preview-badge{top:12px;left:12px;padding:8px 10px;font-size:11px}.prototype-preview-copy h3{font-size:28px}.prototype-preview-entry .ft-demo-jump{width:100%;text-align:center}}
+@media(max-width:600px){.prototype-preview-copy h3{font-size:28px}.prototype-preview-entry .ft-demo-jump{width:100%;text-align:center}}
 
 /* Interactive image reveal: actual original screenshots, no fabricated UI. */
 .prototype-preview-mini .prototype-compare-labels{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}

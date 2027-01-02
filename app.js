@@ -3,7 +3,7 @@ const assets = {
   scotia:'22a714e8b8231ebc.png',
   fundWorkspace:'case-studies/Fund-Tracker/fund-clean.png',
   fundEditor:'case-studies/Fund-Tracker/editor-clean.png',
-  assistant:'12ff34b4f90803c6.png', confirmation:'e4d965555158bd5e.png', callback:'2da697812be5ba95.png', atm:'1c517d4776f81b39.png', atmScreen:'cdd0e2c07e5f57a2.png',
+  assistant:'12ff34b4f90803c6.png', confirmation:'e4d965555158bd5e.png', atmScreen:'cdd0e2c07e5f57a2.png',
   rewards:'6912ac3bcc53add2.png', investor:'cibc-investors-edge-cover-73e35faf.png', quickbooks:'e065a7d55f6e8e53.png', ipad:'07bf23eb57f97acf.png', ipadScreen:'91a29e73e0b6e9fa.png'
 };
 const box=(x,y,w,h,children='',extra='',classes='')=>`<div class="${classes}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}">${children}</div>`;

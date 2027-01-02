@@ -71,7 +71,6 @@ export function mountFundDemo(article) {
     const copy=document.createElement('div');
     copy.className='prototype-preview-copy';
     copy.innerHTML='<p class="prototype-preview-eyebrow">INTERACTIVE PROTOTYPE · 30–60 SEC</p><h3>Find a fund without knowing its agent.</h3><p>Compare the original and redesigned search experience using fictional data.</p>';
-    jump.textContent='Try interactive prototype →';
     copy.append(jump);
     const mini=document.createElement('figure');
     mini.className='prototype-preview-mini';
@@ -102,7 +101,7 @@ export function mountFundDemo(article) {
       }
     }, {once:true});
   });
-  const fresh = (cross=false) => ({tab:'Fund', agent:0, cross, query:'', applied:'', scope:0, selected:null, message:''});
+  const fresh = (cross=false) => ({tab:'Fund', agent:0, cross, query:'',  scope:0, selected:null, message:''});
   let states={before:fresh(),after:fresh(true)}, comparison={before:null,after:null}, mobileView='after', savedFilter=null;
   const isScoped = s => ['Limits','Tenor','MRP'].includes(s.tab);
   function matches(s) {
@@ -158,7 +157,7 @@ export function mountFundDemo(article) {
     const view=e.target.closest('[data-version]').dataset.version,s=states[view],f=new FormData(e.target);
     s.query=String(f.get('query')||'');s.id=String(f.get('id')||'');
     s.agent=Number(f.get('agent')??s.agent);s.cross=view==='after'&&!isScoped(s)&&f.has('cross');
-    s.scope=s.agent;s.applied='';
+    s.scope=s.agent;
     // Match name and ID independently when both fields are entered.
     s.selected=null;s.message='';
     render(view);root.querySelector(`[data-version="${view}"] [type="submit"]`).focus();
@@ -201,14 +200,14 @@ export function mountFundDemo(article) {
       if(!wasScoped && nextScoped) comparison[view]={...s};
       if(wasScoped && !nextScoped && comparison[view]) Object.assign(s,comparison[view]);
       s.tab=b.dataset.tab;s.message='';
-      if(isScoped(s)){s.agent=r?r.agent:s.agent;s.scope=s.agent;s.cross=false;s.query='';s.id='';s.applied='';}
+      if(isScoped(s)){s.agent=r?r.agent:s.agent;s.scope=s.agent;s.cross=false;s.query='';s.id='';}
       
       render(view);box.querySelector(`[data-tab="${s.tab}"]`).focus();return;
     }
     if(b.hasAttribute('data-limits')&&s.selected){
       const r=records.find(r=>r.id===s.selected);
       comparison[view]={...s};
-      s.tab='Limits';s.agent=r.agent;s.scope=r.agent;s.cross=false;s.query='';s.id='';s.applied='';
+      s.tab='Limits';s.agent=r.agent;s.scope=r.agent;s.cross=false;s.query='';s.id='';
       s.message='Agent and facility confirmed for this view.';
       render(view);box.querySelector('[data-tab="Limits"]').focus();
     }

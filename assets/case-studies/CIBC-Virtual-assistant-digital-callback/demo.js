@@ -8,8 +8,8 @@ const hours=Array.from({length:32},(_,i)=>{const m=9*60+i*15;return `${Math.floo
 const available=day=>day===2||day===3||day===4?[]:day===1?['10:00 am EST','10:45 am EST','11:30 am EST','11:45 am EST','2:00 pm EST','2:15 pm EST']:hours;
 const btn=(label,action,cls='',extra='')=>`<button type="button" class="cb-btn ${cls}" data-action="${action}" ${extra}>${label}</button>`;
 function init(root){
- let scenario='schedule',view='chat',day=0,selected='',expanded=false,card='',booking=null,mode='new',completeKind='',cancelled=false,modal=false;
- const stage=root.querySelector('.cb-stage'),phone=root.querySelector('.cb-phone'),phoneBody=root.querySelector('.cb-phone-body'),head=root.querySelector('.cb-head'),footer=root.querySelector('.cb-phone-footer'),live=root.querySelector('.cb-live');
+ let scenario='schedule',view='chat',day=0,selected='',expanded=false,card='',booking=null,mode='new',completeKind='',cancelled=false;
+ const stage=root.querySelector('.cb-stage'),phoneBody=root.querySelector('.cb-phone-body'),head=root.querySelector('.cb-head'),footer=root.querySelector('.cb-phone-footer'),live=root.querySelector('.cb-live');
  const title=(name,copy='',success=false)=>`<div class="cb-intro">${success?`<span class="cb-success-icon">${icon(files.success)}</span>`:`<span class="cb-contact-icon">${icon(files.phone,'cb-icon-bg')}${icon(files.receiver,'cb-receiver')}${icon(files.rep,'cb-rep')}</span>`}<h3>${name}</h3>${copy?`<p>${copy}</p>`:''}</div>`;
  const row=(label,value)=>`<div class="cb-detail-row"><span>${label}</span><strong>${value}</strong></div>`;
  const note=()=>`<div class="cb-info">${icon(files.info)}<span>Callbacks are made to your phone number on file. To receive your call at a different number, close this scheduler and update your contact information before returning to the Virtual Assistant to schedule a callback.</span></div>`;
@@ -18,7 +18,7 @@ function init(root){
  function details({dateLabel='',filled=false,topics=topic,showPhone=true}={}){
  return `<section class="cb-block"><h4>Call details</h4><div class="cb-details ${filled?'filled':''}">${row('Topic',topics)}${dateLabel&&booking?row(dateLabel,dt(booking.day,booking.time)):''}${showPhone?row('Phone number',phoneNumber)+note():''}</div></section>`
  }
- function reset(s){scenario=s;day=0;expanded=false;selected='';card='';completeKind='';cancelled=false;modal=false;mode='new';booking=s==='reschedule'?{day:0,time:'10:00 am EST',topics:[topic]}:s==='append'?{day:0,time:'4:00 pm EST',topics:[originalOther]}:null;view=s==='reschedule'?'list':'chat';render(true)}
+ function reset(s){scenario=s;day=0;expanded=false;selected='';card='';completeKind='';cancelled=false;mode='new';booking=s==='reschedule'?{day:0,time:'10:00 am EST',topics:[topic]}:s==='append'?{day:0,time:'4:00 pm EST',topics:[originalOther]}:null;view=s==='reschedule'?'list':'chat';render(true)}
  const bubble=(content,user=false)=>user?`<div class="cb-message user"><span>${content}</span></div>`:`<div class="cb-message bot">${icon(files.small)}<span>${content}</span></div>`;
  function renderChat(){
   const appended=scenario==='append', issue=appended?other:topic, finished=view==='chat-done';
