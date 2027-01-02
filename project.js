@@ -69,6 +69,9 @@ try {
   } else if (project.slug === 'EDB-Product-Transfer-User-Research') {
     const {renderEDB} = await import('./assets/case-studies/EDB-Product-Transfer-User-Research/story.js');
     renderEDB(article, project);
+  } else if (project.slug === 'CIBC-Aventura-Rewards-Hub') {
+    const {renderAventura} = await import('./assets/case-studies/CIBC-Aventura-Rewards-Hub/review/story.js');
+    await renderAventura(article);
   } else if (project.slug === 'QuickBooks') {
     const {renderQuickBooks} = await import('./assets/case-studies/QuickBooks/story.js');
     renderQuickBooks(article, project);
@@ -143,7 +146,7 @@ try {
     } else if (part.trim()) addText(part.trim());
   }
   }
-  if (project.slug !== 'Problem-Loan-Management-Application') addProjectGlance(article, project.slug);
+  if (!['Problem-Loan-Management-Application','CIBC-Aventura-Rewards-Hub'].includes(project.slug)) addProjectGlance(article, project.slug);
   if (project.slug === 'fund-tracker') {
     const { mountFundDemo } = await import('./assets/case-studies/Fund-Tracker/demo.js');
     mountFundDemo(article);
